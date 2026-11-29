@@ -1,7 +1,7 @@
 <!-- src/routes/docs/[...slug]/+page.svelte -->
 <script lang="ts">
 	import { ArrowLeft, ArrowRight, ChevronRight, Hash } from '@lucide/svelte';
-	import { CodeBlock } from 'yaxa-svelte';
+	import { CodeBlock, Markdown } from 'yaxa-svelte';
 	import { Seo, generateArticleSchema, generateBreadcrumbSchema } from 'yaxa-svelte/seo';
 	import { siteConfig } from '../../../site.config';
 	import type { PageData } from './$types';
@@ -81,9 +81,11 @@
 						</a>
 					</div>
 
-					<p class="text-sm leading-relaxed text-muted-foreground">
-						{section.body}
-					</p>
+					<Markdown
+						content={section.body}
+						size="sm"
+						ui={{ p: 'text-sm leading-relaxed text-muted-foreground' }}
+					/>
 
 					{#if section.code}
 						<CodeBlock
