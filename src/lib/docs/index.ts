@@ -168,13 +168,15 @@ pnpm db:seed`
 					lang: 'typescript',
 					filename: 'src/lib/server/db/schema.ts',
 					code: `export const purchases = pgTable('purchases', {
-  id: serial('id').primaryKey(),
-  transactionId: text('transaction_id').notNull().unique(),
-  userId: text('user_id').references(() => user.id, { onDelete: 'cascade' }),
+  transactionId: text('transaction_id').primaryKey(),
+  customerId: text('customer_id').references(() => customers.customerId, { onDelete: 'cascade' }),
+  userId: text('user_id').references(() => user.id, { onDelete: 'set null' }),
+  subscriptionId: text('subscription_id'),
+  priceId: text('price_id'),
   productId: text('product_id').notNull(),
-  licenseKey: text('license_key').notNull().unique(),
-  status: text('status').default('active').notNull(),
-  createdAt: timestamp('created_at').defaultNow().notNull()
+  licenseKey: text('license_key').unique(),
+  status: text('status').notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow()
 });`
 				}
 			},
@@ -207,12 +209,12 @@ pnpm db:migrate  # Run migration bundle in production`
 				body: 'Checkouts are handled by Polar.sh, acting as the Merchant of Record for EU VAT calculation, invoicing, and global compliance.',
 				code: {
 					lang: 'typescript',
-					filename: 'src/routes/api/checkout/+server.ts',
+					filename: 'src/lib/server/api/index.ts',
 					code: `const checkout = await polar.checkouts.create({
   products: [productId],
   success_url: \`\${origin}/welcome?checkout_id={CHECKOUT_ID}\`,
-  customer_email: locals.user?.email,
-  metadata: { userId: locals.user?.id }
+  customer_email: user?.email ?? undefined,
+  metadata: { userId: user?.id ?? 'anonymous' }
 });`
 				}
 			},
@@ -234,15 +236,18 @@ pnpm db:migrate  # Run migration bundle in production`
 			{
 				heading: '0-Codegen Type Safety',
 				id: 'zero-codegen',
-				body: 'The Hono RPC router exports its TypeScript app type directly. Frontend components import `apiClient` and enjoy full autocompletion for routes, query parameters, request bodies, and responses.',
+				body: 'The Hono RPC router exports its TypeScript `AppType` directly. Frontend components import `client` (paired with `createQuery` / `createMutation` from `yaxa-svelte`) and enjoy full autocompletion for routes, query parameters, request bodies, and responses.',
 				code: {
 					lang: 'typescript',
-					filename: 'src/routes/dashboard/+page.svelte',
+					filename: 'src/routes/(app)/dashboard/+page.svelte',
 					code: `import { client } from '#lib/api-client.js';
+import { createQuery } from 'yaxa-svelte';
 
-// Fully typed call with autocompletion and compile-time error checking:
-const res = await client.api.projects.$get();
-const data = await res.json();`
+// Fully typed RPC call with autocompletion and reactive caching:
+const projectsQuery = createQuery(async () => {
+  const res = await client.api.projects.$get();
+  return { data: await res.json() };
+});`
 				}
 			}
 		]

@@ -18,39 +18,39 @@ export const pricingPlans: PricingPlan[] = [
 	{
 		id: 'standard',
 		productId: PUBLIC_POLAR_STANDARD_PRODUCT_ID,
-		name: 'Standard License',
+		name: 'Standard Tier (Demo)',
 		price: 99,
 		currency: '€',
-		badge: '1 Developer',
-		description: 'Perfect for solopreneurs launching a single product.',
-		buttonText: 'Get Standard License',
+		badge: 'Demo Tier 1',
+		description: 'Example single-developer tier powered by the built-in Polar.sh checkout.',
+		buttonText: 'Test Standard Checkout',
 		features: [
-			'Full Svelte 5 + Hono Source Code',
+			'Full Svelte 5 + Hono RPC Reference Flow',
 			'Auto-Introspecting /admin CRUD Dashboard',
 			'Better Auth (Session + Social Logins)',
 			'Drizzle ORM + Neon Serverless Postgres',
-			'Dual Storage (UploadThing & Cloudflare R2 / S3)',
-			'Resend Mail + Zero-Config Dev Logger',
-			'Private GitHub Repository Access'
+			'Dual Storage (UploadThing & S3 / R2 / MinIO)',
+			'Resend Mail + In-App Dev Email Viewer',
+			'Automated Polar License Key Generation'
 		]
 	},
 	{
 		id: 'pro',
 		productId: PUBLIC_POLAR_PRO_PRODUCT_ID,
-		name: 'Unlimited Pro License',
+		name: 'Pro Tier (Demo)',
 		price: 199,
 		currency: '€',
-		badge: 'Unlimited Projects',
+		badge: 'Demo Tier 2',
 		isPopular: true,
-		description: 'For agencies, serial founders, and team workflows.',
-		buttonText: 'Get Pro License',
+		description: 'Example multi-tenant / agency tier demonstrating <Gate requiredPlan="pro">.',
+		buttonText: 'Test Pro Checkout',
 		features: [
-			'Everything in Standard License',
-			'Unlimited Commercial Projects & Clients',
-			'Multi-Tenant Team Workspace Module',
+			'Everything in Standard Demo Tier',
+			'Unlocks <Gate requiredPlan="pro"> UI & Guards',
+			'Multi-Tenant Team Workspace Flow',
 			'Yaxa Svelte UI Design System & Themes',
-			'Priority GitHub Issue Support',
-			'Future SuperSvelte Feature Addons'
+			'Polar Customer Portal & VAT Invoices',
+			'Signed Webhook Fulfillment Sync'
 		]
 	}
 ];

@@ -43,16 +43,16 @@
 
 			<!-- Clean Metadata Strip -->
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-xs text-muted-foreground">
-				<span><strong>Last Updated:</strong> September 2026</span>
+				<span><strong>Last Updated:</strong> December 2026</span>
 				<span class="text-border">•</span>
 				<span><strong>Entity:</strong> {siteConfig.company?.legalName || 'SuperSvelte'}</span>
 				<span class="text-border">•</span>
-				<span
-					><strong>Contact:</strong>
-					<a href="mailto:{siteConfig.email}" class="text-foreground hover:underline"
-						>{siteConfig.email}</a
-					></span
-				>
+				<span>
+					<strong>Contact:</strong>
+					<a href="mailto:{siteConfig.email}" class="text-foreground hover:underline">
+						{siteConfig.email}
+					</a>
+				</span>
 			</div>
 		</div>
 
@@ -64,12 +64,12 @@
 			<section class="space-y-3 pt-6 first:pt-0">
 				<h2 class="text-lg font-bold text-foreground">1. Acceptance of Terms</h2>
 				<p>
-					By accessing, cloning, downloading, or using <strong class="text-foreground"
-						>SuperSvelte</strong
-					>
-					(<a href={siteConfig.url} class="text-foreground underline hover:text-primary"
-						>{siteConfig.url}</a
-					>), you agree to be bound by these Terms of Service and the accompanying MIT License.
+					By accessing, cloning, downloading, or using <strong class="text-foreground">
+						SuperSvelte
+					</strong>
+					(<a href={siteConfig.url} class="text-foreground underline hover:text-primary">
+						{siteConfig.url}
+					</a>), you agree to be bound by these Terms of Service and the accompanying MIT License.
 				</p>
 			</section>
 
@@ -77,11 +77,11 @@
 			<section class="space-y-3 pt-8">
 				<h2 class="text-lg font-bold text-foreground">2. Open Source License (MIT)</h2>
 				<p>
-					SuperSvelte is licensed under the permissive <strong class="text-foreground"
-						>MIT License</strong
-					>. You are granted full permission, free of charge, to deal in the software without
-					restriction, including the rights to use, copy, modify, merge, publish, distribute,
-					sublicense, and sell copies.
+					SuperSvelte is licensed under the permissive <strong class="text-foreground">
+						MIT License
+					</strong>. You are granted full permission, free of charge, to deal in the software
+					without restriction, including the rights to use, copy, modify, merge, publish,
+					distribute, sublicense, and sell copies.
 				</p>
 				<ul class="list-disc space-y-2 pl-5">
 					<li>
@@ -100,10 +100,10 @@
 				<h2 class="text-lg font-bold text-foreground">3. SaaS Billing Engine & Demo Payments</h2>
 				<p>
 					All order processing and subscription billing showcased within SuperSvelte is conducted by
-					the online reseller and Merchant of Record, <strong class="text-foreground"
-						>Polar Payments Inc. ("Polar.sh")</strong
-					>. When test or live orders are processed, Polar handles payment execution, sales tax
-					calculation, EU VAT compliance, and VAT invoice delivery.
+					the online reseller and Merchant of Record, <strong class="text-foreground">
+						Polar Payments Inc. ("Polar.sh")
+					</strong>. When test or live orders are processed, Polar handles payment execution, sales
+					tax calculation, EU VAT compliance, and VAT invoice delivery.
 				</p>
 			</section>
 

@@ -43,16 +43,16 @@
 
 			<!-- Clean Metadata Strip -->
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-xs text-muted-foreground">
-				<span><strong>Last Updated:</strong> September 2026</span>
+				<span><strong>Last Updated:</strong> December 2026</span>
 				<span class="text-border">•</span>
 				<span><strong>Entity:</strong> {siteConfig.company?.legalName || 'SuperSvelte'}</span>
 				<span class="text-border">•</span>
-				<span
-					><strong>Contact:</strong>
-					<a href="mailto:{siteConfig.email}" class="text-foreground hover:underline"
-						>{siteConfig.email}</a
-					></span
-				>
+				<span>
+					<strong>Contact:</strong>
+					<a href="mailto:{siteConfig.email}" class="text-foreground hover:underline">
+						{siteConfig.email}
+					</a>
+				</span>
 			</div>
 
 			<!-- Builder Template Notice -->
@@ -64,9 +64,9 @@
 					This cancellation and refund policy is provided as a turnkey, EU-compliant boilerplate template
 					for SaaS applications monetized with Polar.sh. Configure your own refund window and legal entity
 					in
-					<code class="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground"
-						>site.config.ts</code
-					>.
+					<code class="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+						site.config.ts
+					</code>.
 				</p>
 			</div>
 		</div>
@@ -90,13 +90,13 @@
 				<h2 class="text-lg font-bold text-foreground">2. 14-Day Money-Back Guarantee</h2>
 				<p>
 					We stand behind the quality of SuperSvelte. If you determine the boilerplate does not suit
-					your technical stack or requirements within <strong class="text-foreground"
-						>14 days of purchase</strong
-					>, you are eligible for a 100% full refund. Simply send an email with your purchase
-					transaction ID to
-					<a href="mailto:{siteConfig.email}" class="text-foreground underline"
-						>{siteConfig.email}</a
-					>.
+					your technical stack or requirements within <strong class="text-foreground">
+						14 days of purchase
+					</strong>, you are eligible for a 100% full refund. Simply send an email with your
+					purchase transaction ID to
+					<a href="mailto:{siteConfig.email}" class="text-foreground underline">
+						{siteConfig.email}
+					</a>.
 				</p>
 			</section>
 

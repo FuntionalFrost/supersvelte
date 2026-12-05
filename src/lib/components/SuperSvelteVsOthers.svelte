@@ -80,7 +80,7 @@
 		<div class="space-y-6">
 			<div class="space-y-2">
 				<h4 class="text-xs font-bold text-muted-foreground uppercase">
-					JS Client Bundle Size (Lower is better)
+					Estimated Initial Route JS Bundle (Lower is better)
 				</h4>
 				<div class="space-y-3">
 					{#each metrics as m (m.framework)}
@@ -89,8 +89,10 @@
 								<span
 									class={m.isWinner
 										? 'font-bold text-cyan-500 dark:text-cyan-400'
-										: 'text-foreground'}>{m.framework}</span
+										: 'text-foreground'}
 								>
+									{m.framework}
+								</span>
 								<span class="font-mono">{m.bundleSize}</span>
 							</div>
 							<div class="h-3 w-full overflow-hidden rounded-full bg-muted/60">
@@ -114,9 +116,9 @@
 					{#each metrics as m (m.framework)}
 						<div class="space-y-1">
 							<div class="flex justify-between text-xs font-semibold">
-								<span class={m.isWinner ? 'font-bold text-emerald-500' : 'text-foreground'}
-									>{m.framework}</span
-								>
+								<span class={m.isWinner ? 'font-bold text-emerald-500' : 'text-foreground'}>
+									{m.framework}
+								</span>
 								<span class="font-mono">{m.coldStart}</span>
 							</div>
 							<div class="h-3 w-full overflow-hidden rounded-full bg-muted/60">
@@ -131,6 +133,10 @@
 					{/each}
 				</div>
 			</div>
+			<p class="pt-1 text-[11px] text-muted-foreground">
+				Illustrative architectural comparison targets across Svelte 5 + Hono RPC vs. legacy
+				React/store setups.
+			</p>
 		</div>
 	{:else}
 		<!-- Codegen Feature Comparison -->

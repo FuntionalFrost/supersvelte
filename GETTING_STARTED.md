@@ -8,7 +8,7 @@ Welcome to SuperSvelte. Follow this guide to take your project from zero to a fu
 
 Ensure you have the following installed locally:
 
-- **Node.js:** `v20.0.0` or higher (tested on `v22+` & `v24+`)
+- **Node.js:** `v24.0.0` or higher (tested on `v24+` & `v26+`)
 - **Package Manager:** `pnpm` (recommended), `npm`, or `bun`
 - **Git**
 

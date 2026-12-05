@@ -41,16 +41,16 @@
 
 			<!-- Clean Metadata Strip -->
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-xs text-muted-foreground">
-				<span><strong>Last Updated:</strong> September 2026</span>
+				<span><strong>Last Updated:</strong> December 2026</span>
 				<span class="text-border">•</span>
 				<span><strong>Entity:</strong> {siteConfig.company?.legalName || 'SuperSvelte'}</span>
 				<span class="text-border">•</span>
-				<span
-					><strong>Contact:</strong>
-					<a href="mailto:{siteConfig.email}" class="text-foreground hover:underline"
-						>{siteConfig.email}</a
-					></span
-				>
+				<span>
+					<strong>Contact:</strong>
+					<a href="mailto:{siteConfig.email}" class="text-foreground hover:underline">
+						{siteConfig.email}
+					</a>
+				</span>
 			</div>
 		</div>
 
@@ -64,9 +64,9 @@
 				<p>
 					This Privacy Policy outlines how <strong class="text-foreground">SuperSvelte</strong>
 					("we", "us", or "our"), operating at
-					<a href={siteConfig.url} class="text-foreground underline hover:text-primary"
-						>{siteConfig.url}</a
-					>, collects, processes, and protects your personal data. We are dedicated to respecting
+					<a href={siteConfig.url} class="text-foreground underline hover:text-primary">
+						{siteConfig.url}
+					</a>, collects, processes, and protects your personal data. We are dedicated to respecting
 					your privacy and strictly upholding the European Union General Data Protection Regulation
 					(GDPR), the UK GDPR, and applicable global data privacy regulations.
 				</p>
@@ -91,9 +91,9 @@
 					<li>
 						<strong class="text-foreground">Communications:</strong> Inquiries sent directly to our
 						maintainer email address at
-						<a href="mailto:{siteConfig.email}" class="text-foreground underline"
-							>{siteConfig.email}</a
-						>.
+						<a href="mailto:{siteConfig.email}" class="text-foreground underline">
+							{siteConfig.email}
+						</a>.
 					</li>
 				</ul>
 			</section>
@@ -125,9 +125,10 @@
 				<p>
 					Our website utilizes client-side <code
 						class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground"
-						>localStorage</code
-					> solely to preserve functional user preferences (such as your chosen dark/light color mode).
-					We do not use persistent advertising trackers or third-party profiling cookies.
+					>
+						localStorage
+					</code> solely to preserve functional user preferences (such as your chosen dark/light color
+					mode). We do not use persistent advertising trackers or third-party profiling cookies.
 				</p>
 			</section>
 
@@ -161,8 +162,10 @@
 				<p class="pt-1">
 					To exercise any of these rights, email our data protection representative at <a
 						href="mailto:{siteConfig.email}"
-						class="text-foreground underline">{siteConfig.email}</a
-					>.
+						class="text-foreground underline"
+					>
+						{siteConfig.email}
+					</a>.
 				</p>
 			</section>
 

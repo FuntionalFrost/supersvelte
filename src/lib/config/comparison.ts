@@ -32,7 +32,7 @@ export const matrices: Record<Mode, MatrixConfig> = {
 		rows: [
 			{
 				feature: 'License & Pricing Model',
-				superSvelte: '€99 - €199 One-Time (Lifetime)',
+				superSvelte: '100% Free & Open-Source (MIT)',
 				supastarter: '€349 - €799+ Solo/Startup',
 				makerkit: '$349 - $649 Pro/Teams',
 				epicstack: '100% Free & Open-Source'
@@ -67,7 +67,7 @@ export const matrices: Record<Mode, MatrixConfig> = {
 			},
 			{
 				feature: 'Infrastructure & Lock-in',
-				superSvelte: 'Zero Lock-in (Vercel, Cloudflare, VPS)',
+				superSvelte: 'Zero Lock-in (Netlify, Node/Container, VPS)',
 				supastarter: 'Moderate (Supabase / Provider dependent)',
 				makerkit: 'High Vendor Lock-in (Supabase/Firebase)',
 				epicstack: 'Fly.io Docker container deployment'
@@ -101,7 +101,7 @@ export const matrices: Record<Mode, MatrixConfig> = {
 			},
 			{
 				feature: 'Deployment Target & Latency',
-				superSvelte: '<10ms Edge Cold Start (Vercel/Cloudflare)',
+				superSvelte: '<10ms Edge Cold Start (Netlify / Serverless)',
 				adonis: 'Slow (Requires Node.js VPS / Docker)',
 				redwood: 'Moderate (AWS Lambda / Node Server)',
 				wasp: 'Slow (Requires Docker / VPS container)'
