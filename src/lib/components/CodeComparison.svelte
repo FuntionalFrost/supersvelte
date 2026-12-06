@@ -32,7 +32,7 @@
 			</div>
 			<h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">See the DX Difference</h2>
 			<p class="mx-auto max-w-2xl text-xs text-muted-foreground sm:text-sm">
-				Compare Super Svelte's OpenAPI 3.1 & Hono RPC engine against traditional TypeScript backend
+				Compare Super Svelte's OpenAPI 3.1 & Yaxa RPC engine against traditional TypeScript backend
 				patterns.
 			</p>
 		</div>

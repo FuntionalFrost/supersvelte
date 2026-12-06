@@ -14,39 +14,35 @@ export interface CompetitorSnippet extends CodeSnippet {
 }
 
 export const superSvelteExample: CodeSnippet = {
-	title: '⚡ Super Svelte (@hono/zod-openapi)',
-	subtitle: '0-codegen RPC + auto-generated OpenAPI 3.1 & Swagger UI.',
-	server: `// src/lib/server/api/index.ts
-import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
+	title: '⚡ Super Svelte (yaxaEndpoint + OpenAPI 3.1)',
+	subtitle: '0-codegen RPC + auto-generated OpenAPI 3.1, Scalar & Swagger UI.',
+	server: `// src/routes/api/projects/+server.ts
+import { requireAuth, yaxaEndpoint } from 'yaxa-svelte/server';
+import { z } from 'zod';
 
-export const app = new OpenAPIHono()
-  .basePath('/api')
-  .openapi(
-    createRoute({
-      method: 'post',
-      path: '/projects',
-      summary: 'Create Project',
-      request: {
-        body: { content: { 'application/json': { schema: z.object({ name: z.string().min(1) }) } } }
-      },
-      responses: {
-        200: { content: { 'application/json': { schema: ProjectSchema } }, description: 'Project Created' }
-      }
-    }),
-    async (c) => {
-      const { name } = c.req.valid('json');
-      const [project] = await db.insert(projects).values({ name }).returning();
-      return c.json({ success: true, project }, 200);
-    }
-  );`,
-	client: `<!-- src/routes/app/+page.svelte -->
+export const POST = yaxaEndpoint({
+  summary: 'Create Project',
+  guards: [requireAuth()],
+  schema: {
+    body: z.object({ name: z.string().min(1) })
+  },
+  handle: async ({ body, locals }) => {
+    const [project] = await db
+      .insert(projects)
+      .values({ name: body.name, userId: locals.user!.id })
+      .returning();
+    return { success: true, project };
+  }
+});`,
+	client: `<!-- src/routes/(app)/dashboard/+page.svelte -->
 <script lang="ts">
   import { client } from '#lib/api-client.js';
 
   async function create() {
-    // 🎯 100% Type-Safe RPC Call + Auto OpenAPI 3.1 Spec + Swagger UI!
-    const res = await client.api.projects.$post({ json: { name: 'Acme' } });
-    const { project } = await res.json();
+    // 🎯 100% Type-Safe RPC Call + Auto OpenAPI 3.1 Spec + Scalar / Swagger UI!
+    const { data, error } = await client['/api/projects'].post({
+      body: { name: 'Acme' }
+    });
   }
 </script>`
 };

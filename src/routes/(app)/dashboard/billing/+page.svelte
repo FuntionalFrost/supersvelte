@@ -130,13 +130,13 @@
 
 					<ul class="mt-4 space-y-2 text-xs text-muted-foreground">
 						<li class="flex items-center gap-2 text-foreground">
-							<Check class="size-3.5 text-emerald-500" /> Full Svelte 5 + Hono Source Code
+							<Check class="size-3.5 text-emerald-500" /> Full Svelte 5 + OpenAPI RPC Code
 						</li>
 						<li class="flex items-center gap-2 text-foreground">
 							<Check class="size-3.5 text-emerald-500" /> Drizzle ORM + Neon Postgres
 						</li>
 						<li class="flex items-center gap-2 text-foreground">
-							<Check class="size-3.5 text-emerald-500" /> Private GitHub Repo Access
+							<Check class="size-3.5 text-emerald-500" /> OpenAPI 3.1 Scalar & Swagger Docs
 						</li>
 					</ul>
 				</div>

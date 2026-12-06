@@ -48,38 +48,61 @@ export type ${PascalName} = typeof ${PluralName}.$inferSelect;
 export type New${PascalName} = typeof ${PluralName}.$inferInsert;
 `;
 
-	// 2. Generate Hono RPC Route
-	const routePath = path.resolve(`src/lib/server/api/routes/${PluralName}.ts`);
-	const routeCode = `import { Hono } from 'hono';
-import { zValidator } from '@hono/zod-validator';
+	// 2. Generate Native SvelteKit + Yaxa OpenAPI Route
+	const routePath = path.resolve(`src/routes/api/${PluralName}/+server.ts`);
+	const routeCode = `import { db } from '#lib/server/db/index.js';
+import { ${PluralName} } from '#lib/server/db/schema/${PluralName}.js';
+import { and, eq } from 'drizzle-orm';
+import { requireAuth, yaxaEndpoint } from 'yaxa-svelte/server';
 import { z } from 'zod';
-import { db } from '$lib/server/db';
-import { ${PluralName} } from '$lib/server/db/schema/${PluralName}';
-import { eq, and } from 'drizzle-orm';
 
 const insertSchema = z.object({
 	name: z.string().min(2).max(100),
 	description: z.string().optional()
 });
 
-export const ${PluralName}Route = new Hono()
-	.get('/', async (c) => {
-		const user = c.get('user')!;
-		const items = await db.select().from(${PluralName}).where(eq(${PluralName}.userId, user.id));
-		return c.json({ items });
-	})
-	.post('/', zValidator('json', insertSchema), async (c) => {
-		const user = c.get('user')!;
-		const body = c.req.valid('json');
-		const [created] = await db.insert(${PluralName}).values({ ...body, userId: user.id }).returning();
-		return c.json({ item: created }, 201);
-	})
-	.delete('/:id', async (c) => {
-		const user = c.get('user')!;
-		const id = c.req.param('id');
-		await db.delete(${PluralName}).where(and(eq(${PluralName}.id, id), eq(${PluralName}.userId, user.id)));
-		return c.json({ success: true });
-	});
+export const GET = yaxaEndpoint({
+	summary: 'List ${PluralName}',
+	guards: [requireAuth()],
+	handle: async ({ locals }) => {
+		const items = await db
+			.select()
+			.from(${PluralName})
+			.where(eq(${PluralName}.userId, locals.user!.id));
+		return { items };
+	}
+});
+
+export const POST = yaxaEndpoint({
+	summary: 'Create ${resource}',
+	guards: [requireAuth()],
+	schema: {
+		body: insertSchema
+	},
+	handle: async ({ body, locals }) => {
+		const [created] = await db
+			.insert(${PluralName})
+			.values({ ...body, userId: locals.user!.id })
+			.returning();
+		return { item: created };
+	}
+});
+
+export const DELETE = yaxaEndpoint({
+	summary: 'Delete ${resource}',
+	guards: [requireAuth()],
+	schema: {
+		query: z.object({
+			id: z.string().min(1)
+		})
+	},
+	handle: async ({ query, locals }) => {
+		await db
+			.delete(${PluralName})
+			.where(and(eq(${PluralName}.id, query.id), eq(${PluralName}.userId, locals.user!.id)));
+		return { success: true };
+	}
+});
 `;
 
 	fs.mkdirSync(path.dirname(schemaPath), { recursive: true });

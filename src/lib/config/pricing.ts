@@ -25,7 +25,7 @@ export const pricingPlans: PricingPlan[] = [
 		description: 'Example single-developer tier powered by the built-in Polar.sh checkout.',
 		buttonText: 'Test Standard Checkout',
 		features: [
-			'Full Svelte 5 + Hono RPC Reference Flow',
+			'Full Svelte 5 + SvelteKit OpenAPI Reference Flow',
 			'Auto-Introspecting /admin CRUD Dashboard',
 			'Better Auth (Session + Social Logins)',
 			'Drizzle ORM + Neon Serverless Postgres',

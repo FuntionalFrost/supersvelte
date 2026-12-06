@@ -65,11 +65,11 @@
 
 <Seo
 	title="SuperSvelte — Ship Svelte 5 SaaS Apps at Light Speed"
-	description="The ultimate Svelte 5 production boilerplate. Features Better Auth, Drizzle ORM, Neon Postgres, Upstash Redis, UploadThing, and 0-codegen Hono Zod RPC."
+	description="The ultimate Svelte 5 production boilerplate. Features Better Auth, Drizzle ORM, Neon Postgres, Upstash Redis, UploadThing, and 0-codegen Yaxa OpenAPI RPC."
 	ogImage={{
 		title: 'SuperSvelte',
 		description: 'Ship Svelte 5 SaaS Apps at Light Speed',
-		badge: 'Svelte 5 + Hono RPC'
+		badge: 'Svelte 5 + OpenAPI RPC'
 	}}
 	schema={[faqSchema, ...productSchemas]}
 />
@@ -88,14 +88,15 @@
 				class="mb-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3.5 py-1 text-xs font-semibold text-muted-foreground shadow-xs"
 			>
 				<Sparkles class="size-3.5 shrink-0 text-muted-foreground" />
-				<span class="truncate">SuperSvelte • Svelte 5 + Hono RPC + Neon</span>
+				<span class="truncate">SuperSvelte • Svelte 5 + OpenAPI RPC + Neon</span>
 			</div>
 
 			<h1 class="text-5xl font-black tracking-tight sm:text-7xl md:text-8xl">
 				<span class="text-foreground">Super</span><span
 					class="bg-linear-to-r from-teal-400 via-cyan-400 to-cyan-300 bg-clip-text text-transparent"
-					>Svelte</span
 				>
+					Svelte
+				</span>
 			</h1>
 
 			<p class="mx-auto mt-4 max-w-xl text-base font-bold text-foreground sm:text-2xl">
@@ -104,7 +105,7 @@
 
 			<p class="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
 				Stop assembling your stack from 15 npm packages. SuperSvelte ships Auth, Neon DB, Redis SSE,
-				OpenAPI 3.1 Hono RPC, Uploads, and Resend out-of-the-box with sub-10ms edge cold starts.
+				OpenAPI 3.1 Yaxa RPC, Uploads, and Resend out-of-the-box with sub-10ms edge cold starts.
 			</p>
 
 			<div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
@@ -145,8 +146,8 @@
 					class="group flex flex-col items-center gap-2 rounded-xl border border-border/60 bg-card p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50"
 				>
 					<Cpu class="size-6 text-cyan-400" />
-					<span class="text-sm font-bold">Hono Zod RPC</span>
-					<span class="text-[11px] text-muted-foreground">Auto OpenAPI 3.1</span>
+					<span class="text-sm font-bold">Yaxa OpenAPI RPC</span>
+					<span class="text-[11px] text-muted-foreground">Scalar + Swagger 3.1</span>
 				</a>
 				<a
 					href="/docs/architecture/database"

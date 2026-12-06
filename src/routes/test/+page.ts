@@ -9,14 +9,13 @@ export const load: PageLoad = async ({ fetch, url, data }) => {
 	let initialRpcCount = 0;
 
 	try {
-		const res = await rpc.api.projects.$get();
+		const res = await rpc['/api/projects'].get();
 
 		if (res.ok) {
-			const json = await res.json();
 			initialRpcStatus = '200 OK (Loaded via +page.ts)';
-			initialRpcCount = json.projects?.length ?? 0;
+			initialRpcCount = res.data.projects?.length ?? 0;
 		} else {
-			initialRpcStatus = `Error ${res.status}: ${res.statusText}`;
+			initialRpcStatus = `Error ${res.status}: ${res.error.title}`;
 		}
 	} catch (err: unknown) {
 		initialRpcStatus = err instanceof Error ? err.message : 'Network failure';

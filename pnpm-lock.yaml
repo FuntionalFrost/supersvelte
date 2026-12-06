@@ -175,12 +175,6 @@ importers:
       '@aws-sdk/s3-request-presigner':
         specifier: ^3.1179.0
         version: 3.1179.0
-      '@hono/swagger-ui':
-        specifier: ^0.6.1
-        version: 0.6.1(hono@4.13.12)
-      '@hono/zod-openapi':
-        specifier: ^1.6.3
-        version: 1.6.3(hono@4.13.12)(zod@4.6.5)
       '@hono/zod-validator':
         specifier: ^0.9.1
         version: 0.9.1(hono@4.13.12)(zod@4.6.5)
@@ -208,9 +202,6 @@ importers:
       drizzle-orm:
         specifier: ^0.45.3
         version: 0.45.3(@libsql/client@0.18.0)(@neondatabase/serverless@1.2.0)(@upstash/redis@1.41.1)(kysely@0.29.4)
-      hono:
-        specifier: ^4.13.12
-        version: 4.13.12
       resend:
         specifier: ^6.41.0
         version: 6.41.0(@react-email/render@0.0.9)
@@ -218,8 +209,8 @@ importers:
         specifier: ^7.7.4
         version: 7.7.4(tailwindcss@4.3.3)
       yaxa-svelte:
-        specifier: ^2.13.0
-        version: 2.13.0(678c4242090b8371dda9f3e37fe3fa0a)
+        specifier: ^2.15.0
+        version: 2.15.0(678c4242090b8371dda9f3e37fe3fa0a)
       zod:
         specifier: ^4.6.5
         version: 4.6.5
@@ -328,11 +319,6 @@ packages:
 
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
-
-  '@asteasolutions/zod-to-openapi@9.1.0':
-    resolution: {integrity: sha512-pLMeRgRYS7/vZIgAAkOe2P6+XGTifR1MT9pqDoxZ11EmcJJ+DPmdPqLN8ZZF4U8R9KHCCQCS9c2wtuE8wSrfkw==}
-    peerDependencies:
-      zod: ^4.0.0
 
   '@aws-sdk/checksums@3.1002.7':
     resolution: {integrity: sha512-J2L1/AdkQOyAEt440r+U4vdh3UcyDk+ybwGd0hWLTNCbS+t2TykGcp3/tNK2H8zHjIzsrsF2B/5YiGCt5tl5yA==}
@@ -1060,18 +1046,6 @@ packages:
 
   '@fontsource-variable/inter@5.3.0':
     resolution: {integrity: sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA==}
-
-  '@hono/swagger-ui@0.6.1':
-    resolution: {integrity: sha512-sJTvldu1GPeEPfyeLG7gRj+W4vEuD+JDi+JjJ3TJs/DvMUtBLs0KJO5yokGegWWdy5qrbdnQGekbhgNRmPmYKQ==}
-    peerDependencies:
-      hono: '>=4.0.0'
-
-  '@hono/zod-openapi@1.6.3':
-    resolution: {integrity: sha512-VYR82Y60plu8g3pN60OUXMVKpmxh3R04Qs++3DY9vtwZ9/sA/BRY0PcRIR+Z37/3itWtM7pYwT9bKiH9JhqV6Q==}
-    engines: {node: '>=16.0.0'}
-    peerDependencies:
-      hono: '>=4.10.0'
-      zod: ^4.0.0
 
   '@hono/zod-validator@0.9.1':
     resolution: {integrity: sha512-iiv6w0qrIc0arfvCtUqBWsvl4fXjzaTcQcCJTTtCnkawF9HHGE+KjEl0ox3gQJ6rKZEgE3mLExlQCF72M+mNuw==}
@@ -2004,8 +1978,8 @@ packages:
       zod:
         optional: true
 
-  bits-ui@2.21.0:
-    resolution: {integrity: sha512-kfJonux4r+XOnqGCBQaqFfhRUvDbuZQgyjXADfk0/QJGc8LlQchkrGc6rCd+ldo1EixCJEXlM7znKVIUtuf7OQ==}
+  bits-ui@2.23.0:
+    resolution: {integrity: sha512-RJ3YNFiJTAEVJacCj6GfeeilediU6cubid8DFQCMiHH7UeyQHxs4WZKrt+YXQ0AG6MwMeOC1jUM9fBH5WXB6fA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@internationalized/date': ^3.8.1
@@ -2908,9 +2882,6 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  openapi3-ts@4.6.1:
-    resolution: {integrity: sha512-XW9MOldkhoICNeXVzzmXzmOW5G73ppOEGmh7fLCqHjgfdEYCGGN+00MlVCeUZgovjjfC56j9tvtDt1zGabNjjA==}
-
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
     engines: {node: '>= 0.8.0'}
@@ -3273,8 +3244,8 @@ packages:
   tabbable@6.5.2:
     resolution: {integrity: sha512-XgdnB1nGU6KU4VgMnZPaZCx7M1hBrLyEiZYau2G2gq9UT0d7d4FUBlNX7vvPlm/B1vk1PjrzJBx9Lbv4fsqS9g==}
 
-  tailwind-variants@4.0.1:
-    resolution: {integrity: sha512-VumzgPklIwpneDWtskGuhEqPlfZZ2DeN1nIb2um9DRhk9XBX580s4N84A533j+oHN+dLz274HkKvSjr+64fggA==}
+  tailwind-variants@4.1.0:
+    resolution: {integrity: sha512-oAYpaB3eFFpitkhcaVD+q9Q+evW2L2AHC6uNuIMHqa8WZGVi17OanN4j5d1l99fGDYBWq9LYg0ew/458XVXWlQ==}
     engines: {node: '>=16.9.x', pnpm: '>=7.x'}
 
   tailwindcss@4.3.3:
@@ -3555,8 +3526,8 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
-  yaxa-svelte@2.13.0:
-    resolution: {integrity: sha512-7bzxU1yYrg1z+i5EInPd44uXwPvupiFTlWizGIlWNqfvVPMVXOsojii/Fko4eM5ge0kThJWo4AWfkwk0m+7cNA==}
+  yaxa-svelte@2.15.0:
+    resolution: {integrity: sha512-JxwqtnAFjSyNUYfBLhPhKw7zpOCIWfoJPAStLiWP0j+HbeqM8d9aOmCFxewp98yepTH0HdN/nVppl77e5Z1a+g==}
     engines: {node: '>=24'}
     peerDependencies:
       '@aws-sdk/client-s3': '>=3.0.0'
@@ -3606,11 +3577,6 @@ packages:
 snapshots:
 
   '@adobe/css-tools@4.5.0': {}
-
-  '@asteasolutions/zod-to-openapi@9.1.0(zod@4.6.5)':
-    dependencies:
-      openapi3-ts: 4.6.1
-      zod: 4.6.5
 
   '@aws-sdk/checksums@3.1002.7':
     dependencies:
@@ -4187,18 +4153,6 @@ snapshots:
   '@floating-ui/utils@0.2.12': {}
 
   '@fontsource-variable/inter@5.3.0': {}
-
-  '@hono/swagger-ui@0.6.1(hono@4.13.12)':
-    dependencies:
-      hono: 4.13.12
-
-  '@hono/zod-openapi@1.6.3(hono@4.13.12)(zod@4.6.5)':
-    dependencies:
-      '@asteasolutions/zod-to-openapi': 9.1.0(zod@4.6.5)
-      '@hono/zod-validator': 0.9.1(hono@4.13.12)(zod@4.6.5)
-      hono: 4.13.12
-      openapi3-ts: 4.6.1
-      zod: 4.6.5
 
   '@hono/zod-validator@0.9.1(hono@4.13.12)(zod@4.6.5)':
     dependencies:
@@ -4973,7 +4927,7 @@ snapshots:
     optionalDependencies:
       zod: 4.6.5
 
-  bits-ui@2.21.0(@internationalized/date@3.12.4)(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.59.2(@typescript-eslint/types@8.66.0))(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0)):
+  bits-ui@2.23.0(@internationalized/date@3.12.4)(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.59.2(@typescript-eslint/types@8.66.0))(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0)):
     dependencies:
       '@floating-ui/core': 1.8.0
       '@floating-ui/dom': 1.8.0
@@ -5834,10 +5788,6 @@ snapshots:
 
   obug@3.0.0: {}
 
-  openapi3-ts@4.6.1:
-    dependencies:
-      yaml: 2.9.0
-
   optionator@0.9.4:
     dependencies:
       deep-is: 0.1.4
@@ -6206,7 +6156,7 @@ snapshots:
 
   tabbable@6.5.2: {}
 
-  tailwind-variants@4.0.1: {}
+  tailwind-variants@4.1.0: {}
 
   tailwindcss@4.3.3: {}
 
@@ -6395,14 +6345,15 @@ snapshots:
 
   yaml@1.10.3: {}
 
-  yaml@2.9.0: {}
+  yaml@2.9.0:
+    optional: true
 
-  yaxa-svelte@2.13.0(678c4242090b8371dda9f3e37fe3fa0a):
+  yaxa-svelte@2.15.0(678c4242090b8371dda9f3e37fe3fa0a):
     dependencies:
       '@sveltejs/kit': 3.4.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.59.2(@typescript-eslint/types@8.66.0))(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0))
-      bits-ui: 2.21.0(@internationalized/date@3.12.4)(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.59.2(@typescript-eslint/types@8.66.0))(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))
+      bits-ui: 2.23.0(@internationalized/date@3.12.4)(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.59.2(@typescript-eslint/types@8.66.0))(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))
       svelte: 5.59.2(@typescript-eslint/types@8.66.0)
-      tailwind-variants: 4.0.1
+      tailwind-variants: 4.1.0
     optionalDependencies:
       '@aws-sdk/client-s3': 3.1179.0
       '@aws-sdk/s3-request-presigner': 3.1179.0

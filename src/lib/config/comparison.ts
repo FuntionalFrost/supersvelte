@@ -46,7 +46,7 @@ export const matrices: Record<Mode, MatrixConfig> = {
 			},
 			{
 				feature: 'API Layer & OpenAPI Docs',
-				superSvelte: '0-Codegen Hono Zod RPC + Swagger UI',
+				superSvelte: '0-Codegen SvelteKit + Yaxa OpenAPI 3.1 (Scalar/Swagger)',
 				supastarter: 'Standard SvelteKit / Next API Routes',
 				makerkit: 'Next.js Server Actions / Supabase SDK',
 				epicstack: 'Remix Loaders & Form Actions'
@@ -94,7 +94,7 @@ export const matrices: Record<Mode, MatrixConfig> = {
 			},
 			{
 				feature: 'Type Safety & API Protocol',
-				superSvelte: '0-Codegen Hono RPC + Auto OpenAPI 3.1',
+				superSvelte: '0-Codegen Yaxa RPC + Auto OpenAPI 3.1',
 				adonis: 'Controller REST Endpoints',
 				redwood: 'GraphQL Schema & CLI Codegen',
 				wasp: 'DSL Generated Actions & Queries'
@@ -159,7 +159,7 @@ export const matrices: Record<Mode, MatrixConfig> = {
 			},
 			{
 				feature: 'API Protocol',
-				superSvelte: 'Hono RPC (Auto-typed client API)',
+				superSvelte: 'Yaxa OpenAPI RPC (Auto-typed client API)',
 				laravel: 'Laravel API Routes / Orion',
 				rails: 'Rails REST Controllers',
 				django: 'Django REST Framework / Ninja',
@@ -167,7 +167,7 @@ export const matrices: Record<Mode, MatrixConfig> = {
 			},
 			{
 				feature: 'Deployment Target',
-				superSvelte: 'Native Edge Serverless (Vercel/Cloudflare)',
+				superSvelte: 'Native Serverless (Netlify / Node Container)',
 				laravel: 'Requires VPS or Laravel Vapor (AWS)',
 				rails: 'Requires VPS (Kamal / Fly.io)',
 				django: 'Requires VPS / Docker container',

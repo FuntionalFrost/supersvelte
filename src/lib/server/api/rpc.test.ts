@@ -1,3 +1,4 @@
+import type { RequestEvent } from '@sveltejs/kit';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/server/db/queries.js', () => ({
@@ -17,16 +18,42 @@ vi.mock('#lib/server/db/queries.js', () => ({
 	invalidateProjectsCache: vi.fn().mockResolvedValue(undefined)
 }));
 
-import { app } from './index';
+import { GET as getDoc } from '../../../routes/api/doc/+server';
+import { GET as getDocs } from '../../../routes/api/docs/+server';
+import { POST as postEcho } from '../../../routes/api/echo/+server';
+import { GET as getProjects } from '../../../routes/api/projects/+server';
+import { GET as getRateLimit } from '../../../routes/api/rate-limited-test/+server';
+import { POST as postVerifyLicense } from '../../../routes/api/v1/verify-license/+server';
 
-describe('Hono OpenAPI RPC Backend (In-Memory app.request)', () => {
+function createMockEvent(path: string, init?: RequestInit): RequestEvent {
+	const url = new URL(`http://localhost:5173${path}`);
+	const request = new Request(url, init);
+	return {
+		request,
+		url,
+		params: {},
+		locals: { user: null, session: null },
+		cookies: {} as RequestEvent['cookies'],
+		fetch,
+		getClientAddress: () => '127.0.0.1',
+		platform: undefined,
+		route: { id: path },
+		setHeaders: () => {},
+		isDataRequest: false,
+		isSubRequest: false,
+		tracing: {} as RequestEvent['tracing'],
+		isRemoteRequest: false
+	} as RequestEvent;
+}
+
+describe('SvelteKit + Yaxa OpenAPI RPC Backend', () => {
 	it('serves OpenAPI 3.1 schema specification at /api/doc', async () => {
-		const res = await app.request('/api/doc');
+		const res = await getDoc(createMockEvent('/api/doc'));
 		expect(res.status).toBe(200);
 
 		const spec = await res.json();
 		expect(spec.openapi).toBe('3.1.0');
-		expect(spec.info.title).toBe('Super Svelte API Engine');
+		expect(spec.info.title).toBe('SuperSvelte API Engine');
 		expect(spec.paths).toHaveProperty('/api/projects');
 		expect(spec.paths).toHaveProperty('/api/echo');
 		expect(spec.paths).toHaveProperty('/api/rate-limited-test');
@@ -34,19 +61,26 @@ describe('Hono OpenAPI RPC Backend (In-Memory app.request)', () => {
 		expect(spec.paths).toHaveProperty('/api/v1/verify-license');
 	});
 
-	it('serves interactive Swagger UI documentation at /api/docs', async () => {
-		const res = await app.request('/api/docs');
-		expect(res.status).toBe(200);
-		const html = await res.text();
-		expect(html).toContain('swagger-ui');
+	it('serves interactive Scalar & Swagger UI documentation at /api/docs', async () => {
+		const scalarRes = await getDocs(createMockEvent('/api/docs'));
+		expect(scalarRes.status).toBe(200);
+		const scalarHtml = await scalarRes.text();
+		expect(scalarHtml).toContain('scalar');
+
+		const swaggerRes = await getDocs(createMockEvent('/api/docs?theme=swagger'));
+		expect(swaggerRes.status).toBe(200);
+		const swaggerHtml = await swaggerRes.text();
+		expect(swaggerHtml).toContain('swagger-ui');
 	});
 
 	it('returns 404 for invalid license key at /api/v1/verify-license', async () => {
-		const res = await app.request('/api/v1/verify-license', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ licenseKey: 'INVALID-KEY-1234' })
-		});
+		const res = await postVerifyLicense(
+			createMockEvent('/api/v1/verify-license', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ licenseKey: 'INVALID-KEY-1234' })
+			})
+		);
 
 		expect(res.status).toBe(404);
 		const body = await res.json();
@@ -58,11 +92,13 @@ describe('Hono OpenAPI RPC Backend (In-Memory app.request)', () => {
 	});
 
 	it('returns 200 for valid license key at /api/v1/verify-license', async () => {
-		const res = await app.request('/api/v1/verify-license', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ licenseKey: 'VALID-KEY-1234' })
-		});
+		const res = await postVerifyLicense(
+			createMockEvent('/api/v1/verify-license', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ licenseKey: 'VALID-KEY-1234' })
+			})
+		);
 
 		expect(res.status).toBe(200);
 		const body = await res.json();
@@ -77,11 +113,13 @@ describe('Hono OpenAPI RPC Backend (In-Memory app.request)', () => {
 	});
 
 	it('executes /api/echo POST route with Zod body schema validation', async () => {
-		const res = await app.request('/api/echo', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ message: 'Hello SuperSvelte' })
-		});
+		const res = await postEcho(
+			createMockEvent('/api/echo', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ message: 'Hello SuperSvelte' })
+			})
+		);
 
 		expect(res.status).toBe(200);
 		const body = await res.json();
@@ -92,10 +130,12 @@ describe('Hono OpenAPI RPC Backend (In-Memory app.request)', () => {
 	});
 
 	it('returns rate limit test status at /api/rate-limited-test', async () => {
-		const res = await app.request('/api/rate-limited-test', {
-			method: 'GET',
-			headers: { 'x-forwarded-for': '127.0.0.1' }
-		});
+		const res = await getRateLimit(
+			createMockEvent('/api/rate-limited-test', {
+				method: 'GET',
+				headers: { 'x-forwarded-for': '127.0.0.1' }
+			})
+		);
 
 		expect(res.status).toBe(200);
 		const body = await res.json();
@@ -105,10 +145,8 @@ describe('Hono OpenAPI RPC Backend (In-Memory app.request)', () => {
 		expect(body).toHaveProperty('mode');
 	});
 
-	it('serves /api/projects GET route via projectsApp sub-router', async () => {
-		const res = await app.request('/api/projects', {
-			method: 'GET'
-		});
+	it('serves /api/projects GET route', async () => {
+		const res = await getProjects(createMockEvent('/api/projects', { method: 'GET' }));
 
 		expect(res.status).toBe(200);
 		const body = await res.json();

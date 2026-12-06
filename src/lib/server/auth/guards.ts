@@ -1,30 +1,30 @@
-import type { HonoEnv } from '#lib/server/api/index.js';
+// src/lib/server/auth/guards.ts
 import { hasPlanAccess } from '#lib/server/db/queries.js';
-import type { MiddlewareHandler } from 'hono';
+import { createProblemDetails, type Guard } from 'yaxa-svelte/server';
 
 export type PlanTier = 'standard' | 'pro';
 
-export function requirePlan(requiredPlan: PlanTier): MiddlewareHandler<HonoEnv> {
-	return async (c, next) => {
-		const user = c.env?.locals?.user ?? (c.get('user' as never) as App.Locals['user']);
+export function requirePlan(requiredPlan: PlanTier): Guard {
+	return async (event) => {
+		const user = event.locals.user;
 
 		if (!user?.id) {
-			return c.json({ error: 'Unauthorized', code: 'UNAUTHORIZED' }, 401);
+			return createProblemDetails({
+				status: 401,
+				title: 'Unauthorized',
+				detail: 'Authentication required.'
+			});
 		}
 
 		const hasAccess = await hasPlanAccess(user, requiredPlan);
 
 		if (!hasAccess) {
-			return c.json(
-				{
-					error: `This feature requires a ${requiredPlan.toUpperCase()} license.`,
-					code: 'UPGRADE_REQUIRED',
-					requiredPlan
-				},
-				403
-			);
+			return createProblemDetails({
+				status: 403,
+				title: 'Upgrade Required',
+				detail: `This feature requires a ${requiredPlan.toUpperCase()} license.`,
+				requiredPlan
+			});
 		}
-
-		await next();
 	};
 }

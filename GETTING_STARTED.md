@@ -104,7 +104,7 @@ pnpm manage make:admin user@example.com      # Promote existing user to admin
 pnpm manage make:license user@example.com pro # Issue a manual license key
 pnpm manage stats                           # View active users, orgs & purchases
 
-# Generate full-stack CRUD slice (Drizzle Schema + OpenAPI Hono Route)
+# Generate full-stack CRUD slice (Drizzle Schema + OpenAPI SvelteKit Route)
 pnpm make:resource invoice                   # Omit argument for interactive prompt
 
 # Self-host with Docker / Podman (uses @sveltejs/adapter-node via DEPLOY_TARGET=node)
@@ -157,7 +157,7 @@ https://your-domain.netlify.app/api/webhooks/polar
 
 Navigate to `/test` in your local development environment to run real-time infrastructure tests:
 
-- **1. Hono RPC Client:** Verify 0-codegen client queries and Upstash sliding-window rate limiting.
+- **1. OpenAPI RPC Client:** Verify 0-codegen client queries and Upstash sliding-window rate limiting.
 - **2. Drizzle DB & Redis:** Measure query round-trip latency to Neon and verify Redis cache hits/invalidation.
 - **3. UploadThing Storage:** Test direct-to-cloud file uploads to S3 storage.
 - **4. Realtime SSE:** Verify server-sent event heartbeats streamed over HTTP/2.

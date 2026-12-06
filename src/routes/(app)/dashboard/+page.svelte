@@ -90,7 +90,7 @@
 				<Activity class="size-5 text-cyan-400" />
 				<h3 class="text-sm font-bold text-foreground">System Diagnostics</h3>
 				<p class="text-xs text-muted-foreground">
-					Test live Hono RPC, Drizzle DB queries, UploadThing, and SSE streams.
+					Test live OpenAPI RPC, Drizzle DB queries, UploadThing, and SSE streams.
 				</p>
 			</div>
 			<div

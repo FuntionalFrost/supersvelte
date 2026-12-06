@@ -3,12 +3,14 @@
 	import PolarCheckout from '#lib/components/PolarCheckout.svelte';
 	import { CreditCard, Sparkles } from '@lucide/svelte';
 
-	let { systemStatus } = $props<{
+	let {
+		systemStatus
+	}: {
 		systemStatus?: {
 			polarToken?: boolean;
 			polarSecret?: boolean;
 		};
-	}>();
+	} = $props();
 
 	let testGithubUser = $state('octocat');
 </script>
@@ -47,15 +49,15 @@
 			</div>
 			<div class="flex flex-col gap-1 pt-1">
 				<span class="text-[10px] text-muted-foreground">Standard Product ID:</span>
-				<span class="truncate rounded bg-muted/60 p-1.5 text-[10px] text-foreground"
-					>{PUBLIC_POLAR_STANDARD_PRODUCT_ID || 'Not configured'}</span
-				>
+				<span class="truncate rounded bg-muted/60 p-1.5 text-[10px] text-foreground">
+					{PUBLIC_POLAR_STANDARD_PRODUCT_ID || 'Not configured'}
+				</span>
 			</div>
 			<div class="flex flex-col gap-1 pt-1">
 				<span class="text-[10px] text-muted-foreground">Pro Product ID:</span>
-				<span class="truncate rounded bg-muted/60 p-1.5 text-[10px] text-foreground"
-					>{PUBLIC_POLAR_PRO_PRODUCT_ID || 'Not configured'}</span
-				>
+				<span class="truncate rounded bg-muted/60 p-1.5 text-[10px] text-foreground">
+					{PUBLIC_POLAR_PRO_PRODUCT_ID || 'Not configured'}
+				</span>
 			</div>
 		</div>
 	</div>
@@ -66,9 +68,9 @@
 				<Sparkles class="size-4 text-emerald-400" />
 				<span class="text-xs font-bold">Hosted Polar Checkout Test</span>
 			</div>
-			<span class="font-mono text-[10px] text-muted-foreground"
-				>Redirect URL: /welcome?checkout_id=...</span
-			>
+			<span class="font-mono text-[10px] text-muted-foreground">
+				Redirect URL: /welcome?checkout_id=...
+			</span>
 		</div>
 
 		<div class="space-y-1.5">

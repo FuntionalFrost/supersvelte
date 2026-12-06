@@ -90,9 +90,9 @@
 					class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 disabled:opacity-50"
 				>
 					<Upload class="size-3.5" />
-					<span
-						>{uploader.isUploading ? `Uploading (${uploader.progress}%)...` : 'Choose File'}</span
-					>
+					<span>
+						{uploader.isUploading ? `Uploading (${uploader.progress}%)...` : 'Choose File'}
+					</span>
 				</button>
 			</div>
 

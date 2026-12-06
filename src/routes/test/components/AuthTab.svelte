@@ -6,7 +6,7 @@
 
 	type UserData = { id: string; email: string; name?: string | null };
 
-	let { initialUser = null } = $props<{ initialUser?: UserData | null }>();
+	let { initialUser = null }: { initialUser?: UserData | null } = $props();
 
 	// Initialize with literal defaults to avoid capturing prop references locally
 	let session = $state<{ user: UserData } | null>(null);
@@ -66,18 +66,24 @@
 			<div class="space-y-2 rounded-lg bg-muted/50 p-4 font-mono text-xs">
 				<div class="flex justify-between">
 					<span class="text-muted-foreground">User ID:</span><span
-						class="font-semibold text-foreground">{session.user.id}</span
+						class="font-semibold text-foreground"
 					>
+						{session.user.id}
+					</span>
 				</div>
 				<div class="flex justify-between">
 					<span class="text-muted-foreground">Email:</span><span
-						class="font-semibold text-foreground">{session.user.email}</span
+						class="font-semibold text-foreground"
 					>
+						{session.user.email}
+					</span>
 				</div>
 				<div class="flex justify-between">
 					<span class="text-muted-foreground">Name:</span><span
-						class="font-semibold text-foreground">{session.user.name || 'N/A'}</span
+						class="font-semibold text-foreground"
 					>
+						{session.user.name || 'N/A'}
+					</span>
 				</div>
 			</div>
 			<a

@@ -17,17 +17,15 @@
 	async function handleCheckout() {
 		try {
 			loading = true;
-			const res = await client.api.checkout.$post({
-				json: { productId }
+			const { data, error } = await client['/api/checkout'].post({
+				body: { productId }
 			});
 
-			if (!res.ok) {
-				const errData = (await res.json().catch(() => ({}))) as { error?: string };
-				throw new Error(errData.error || 'Failed to initiate checkout session.');
+			if (error) {
+				throw new Error(error.detail || error.title || 'Failed to initiate checkout session.');
 			}
 
-			const data = (await res.json()) as { url?: string };
-			if (data.url) {
+			if (data?.url) {
 				// Redirect directly to the secure hosted Polar checkout page
 				window.location.href = data.url;
 			}

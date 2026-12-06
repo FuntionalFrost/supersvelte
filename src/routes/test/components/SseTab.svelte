@@ -2,7 +2,7 @@
 	import { Activity, Radio, Wifi } from '@lucide/svelte';
 	import { onDestroy } from 'svelte';
 
-	let { onStateChange } = $props<{ onStateChange?: (connected: boolean) => void }>();
+	let { onStateChange }: { onStateChange?: (connected: boolean) => void } = $props();
 
 	let sseConnected = $state(false);
 	let sseMessages = $state<Array<{ id: string; time: string; ping: number; userId: string }>>([]);
@@ -52,8 +52,8 @@
 			<span>Server-Sent Events</span>
 		</div>
 		<p class="text-xs leading-relaxed text-muted-foreground">
-			Streams live heartbeat events from Hono’s <code class="font-mono text-primary">streamSSE</code
-			> middleware over HTTP/2.
+			Streams live heartbeat events from Yaxa’s <code class="font-mono text-primary">yaxaSSE</code>
+			handler over HTTP/2.
 		</p>
 
 		<button
@@ -96,9 +96,9 @@
 				<span>Live Event Log ({sseMessages.length})</span>
 			</div>
 			{#if sseConnected}
-				<span class="animate-pulse font-mono text-[10px] font-semibold text-emerald-500"
-					>● Listening to /api/realtime</span
-				>
+				<span class="animate-pulse font-mono text-[10px] font-semibold text-emerald-500">
+					● Listening to /api/realtime
+				</span>
 			{/if}
 		</div>
 
@@ -117,8 +117,9 @@
 						<div class="flex items-center gap-3">
 							<span
 								class="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary"
-								>Event #{msg.id}</span
 							>
+								Event #{msg.id}
+							</span>
 							<span class="text-foreground">Ping: {msg.ping}</span>
 						</div>
 						<div class="text-[11px] text-muted-foreground">{msg.time}</div>

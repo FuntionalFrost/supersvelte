@@ -4,10 +4,13 @@
 
 	type ProjectItem = { id?: string | number; name: string; slug?: string };
 
-	let { initialProjects = [], onSourceUpdate } = $props<{
+	let {
+		initialProjects = [],
+		onSourceUpdate
+	}: {
 		initialProjects?: ProjectItem[];
 		onSourceUpdate?: (source: string | null) => void;
-	}>();
+	} = $props();
 
 	let dbLoading = $state(false);
 	let dbLatency = $state<number | null>(null);
@@ -29,13 +32,12 @@
 		dbLoading = true;
 		const start = performance.now();
 		try {
-			const res = await client.api.projects.$get();
+			const res = await client['/api/projects'].get();
 			const end = performance.now();
 			dbLatency = Math.round(end - start);
 			if (res.ok) {
-				const body = await res.json();
-				projectsList = (body.projects as ProjectItem[]) || [];
-				cacheSource = body.source || 'db';
+				projectsList = (res.data.projects as ProjectItem[]) || [];
+				cacheSource = res.data.source || 'db';
 				onSourceUpdate?.(cacheSource);
 			}
 		} catch (err) {
@@ -49,7 +51,7 @@
 		if (!newProjectName.trim()) return;
 		isSubmitting = true;
 		try {
-			const res = await client.api.projects.$post({ json: { name: newProjectName } });
+			const res = await client['/api/projects'].post({ body: { name: newProjectName } });
 			if (res.ok) {
 				newProjectName = '';
 				await fetchProjects();
@@ -62,7 +64,7 @@
 	async function deleteProject(id: string | number) {
 		deletingId = id;
 		try {
-			const res = await client.api.projects[':id'].$delete({ param: { id: String(id) } });
+			const res = await client['/api/projects/[id]'].delete({ params: { id: String(id) } });
 			if (res.ok) await fetchProjects();
 		} finally {
 			deletingId = null;
@@ -89,9 +91,9 @@
 			class="space-y-3"
 		>
 			<div class="space-y-1">
-				<label for="pname" class="text-[11px] font-semibold text-muted-foreground"
-					>New Project Name</label
-				>
+				<label for="pname" class="text-[11px] font-semibold text-muted-foreground">
+					New Project Name
+				</label>
 				<input
 					id="pname"
 					type="text"
@@ -135,18 +137,20 @@
 				{#if cacheSource === 'redis'}
 					<span
 						class="rounded-full border border-red-500/20 bg-red-500/10 px-2 py-0.5 text-[10px] font-semibold text-red-400"
-						>⚡ Redis Cache Hit</span
 					>
+						⚡ Redis Cache Hit
+					</span>
 				{:else if cacheSource === 'db'}
 					<span
 						class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400"
-						>🐘 Neon DB Query Hit</span
 					>
+						🐘 Neon DB Query Hit
+					</span>
 				{/if}
 			</div>
-			<span class="font-mono text-xs text-muted-foreground"
-				>{dbLatency !== null ? `${dbLatency}ms` : ''}</span
-			>
+			<span class="font-mono text-xs text-muted-foreground">
+				{dbLatency !== null ? `${dbLatency}ms` : ''}
+			</span>
 		</div>
 
 		<div class="mt-4 space-y-2">
@@ -170,8 +174,9 @@
 						<div class="flex items-center gap-2">
 							<span
 								class="rounded-md border border-border bg-card px-2 py-1 font-mono text-[10px] text-muted-foreground"
-								>ID: {String(p.id).slice(0, 8)}...</span
 							>
+								ID: {String(p.id).slice(0, 8)}...
+							</span>
 							{#if p.id}
 								<button
 									onclick={() => deleteProject(p.id!)}

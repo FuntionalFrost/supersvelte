@@ -1,7 +1,7 @@
 # 🚀 SuperSvelte
 
 > **The Batteries-Included, Zero-Codegen Full-Stack Svelte 5 Framework.**
-> Built with SvelteKit, Svelte 5 Runes, Yaxa UI, OpenAPI 3.1 Hono RPC, Better Auth, Polar Payments, Neon Postgres, Drizzle ORM, and Upstash Redis.
+> Built with SvelteKit, Svelte 5 Runes, Yaxa UI, OpenAPI 3.1 RPC, Better Auth, Polar Payments, Neon Postgres, Drizzle ORM, and Upstash Redis.
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-supersvelte.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://supersvelte.netlify.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -14,17 +14,17 @@
 
 ## 📌 Overview
 
-**SuperSvelte** is an enterprise-grade, 100% free and open-source full-stack SaaS boilerplate engineered for speed, type safety, and developer autonomy under the **MIT License**. It combines the fine-grained reactivity of **Svelte 5 Runes** and **Yaxa UI** with an **OpenAPI 3.1 & Hono RPC** backend, providing instant end-to-end type safety without build watchers or external codegen steps.
+**SuperSvelte** is an enterprise-grade, 100% free and open-source full-stack SaaS boilerplate engineered for speed, type safety, and developer autonomy under the **MIT License**. It combines the fine-grained reactivity of **Svelte 5 Runes** and **Yaxa UI** with **native SvelteKit + Yaxa OpenAPI 3.1 RPC** endpoints, providing instant end-to-end type safety without build watchers or external codegen steps.
 
 ### ✨ Key Highlights
 
 - **⚡ Svelte 5 Runes:** Fine-grained reactivity powered by `$state`, `$derived`, `$effect`, `$props`, and snippets with 0 Virtual DOM overhead.
-- **🔥 0-Codegen OpenAPI RPC:** Backend routes written with `@hono/zod-openapi` automatically infer client types (`hc<AppType>`) while generating live OpenAPI 3.1 specs and interactive **Swagger UI** at `/api/docs`.
+- **🔥 0-Codegen OpenAPI RPC:** Native SvelteKit `+server.ts` routes built with `yaxaEndpoint` & Zod automatically infer client types (`createApiClient<AppApi>()`) while generating live OpenAPI 3.1 specs and interactive **Scalar / Swagger UI** docs at `/api/docs`.
 - **🎨 Modern UI with Yaxa:** Clean, accessible UI components and design system built with [Yaxa](https://yaxa.vercel.app/) and Tailwind CSS v4.
 - **📚 In-App Documentation Engine:** Built-in documentation portal at `/docs` with Yaxa-powered `<Markdown>` & `<CodeBlock>` rendering, responsive navigation drawer, real-time search filtering, and table of contents.
 - **🖼️ Dynamic Social Card Generator:** Zero-binary vector Open Graph image generation at `/api/og` for high-resolution Twitter and LinkedIn previews.
 - **💳 Turnkey Polar.sh SaaS Billing Engine:** Production-ready Merchant of Record (MoR) integration, checkout sessions, customer portal, and signature-verified webhooks to monetize your SaaS.
-- **🔒 Declarative Feature Gating & RBAC:** Protect frontend UI with `<Gate requiredPlan="pro">`, secure backend endpoints with `requirePlan('pro')` Hono middleware, and enforce role-based access control (Admin, Owner, Member).
+- **🔒 Declarative Feature Gating & RBAC:** Protect frontend UI with `<Gate requiredPlan="pro">`, secure backend endpoints with `requirePlan('pro')` Yaxa endpoint guards, and enforce role-based access control (Admin, Owner, Member).
 - **🏢 Multi-Tenant Workspaces:** Organization switching, invitation management via `/accept-invitation/[id]`, and Better Auth session synchronization.
 - **🐘 Serverless Database & Caching:** Neon Postgres paired with Drizzle ORM for type-safe database queries and Upstash Redis for sliding-window rate limiting, QStash background job queues, and SSE streaming.
 - **📦 Unified Management CLI:** Django/Laravel-style management interface (`pnpm manage`) for promoting admins, issuing test licenses, and viewing database analytics.
@@ -34,16 +34,16 @@
 
 ## 🛠️ Tech Stack
 
-| Domain               | Technology                                                                                                           | Description                                                           |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| **Frontend**         | [SvelteKit](https://kit.svelte.dev/) & [Svelte 5](https://svelte.dev/)                                               | Runes reactivity, filesystem routing, and hybrid SSG/SSR              |
-| **Styling & UI**     | [Yaxa UI](https://yaxa.vercel.app/) & [Tailwind CSS v4](https://tailwindcss.com/)                                    | Accessible UI primitives with Lucide icons & design tokens            |
-| **API Layer**        | [Hono](https://hono.dev/) & [@hono/zod-openapi](https://github.com/honojs/middleware/tree/main/packages/zod-openapi) | Type-safe OpenAPI RPC engine + Swagger UI                             |
-| **Payments & MoR**   | [Polar](https://polar.sh/)                                                                                           | Global tax compliance, hosted checkout, customer portal, and webhooks |
-| **Authentication**   | [Better Auth](https://www.better-auth.com/)                                                                          | Sessions, OAuth, Organizations / Multi-tenancy, and Admin plugins     |
-| **Database & ORM**   | [Neon Postgres](https://neon.tech/) & [Drizzle ORM](https://orm.drizzle.team/)                                       | Serverless Postgres with strict TypeScript schemas & relations        |
-| **Cache & Realtime** | [Upstash Redis](https://upstash.com/) & QStash                                                                       | Sliding-window rate limiting, async worker queue, and SSE streaming   |
-| **Storage & Mail**   | UploadThing, S3 / R2 / MinIO & Resend                                                                                | Direct-to-cloud storage and Svelte 5 component-rendered emails        |
+| Domain               | Technology                                                                        | Description                                                           |
+| -------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Frontend**         | [SvelteKit](https://kit.svelte.dev/) & [Svelte 5](https://svelte.dev/)            | Runes reactivity, filesystem routing, and hybrid SSG/SSR              |
+| **Styling & UI**     | [Yaxa UI](https://yaxa.vercel.app/) & [Tailwind CSS v4](https://tailwindcss.com/) | Accessible UI primitives with Lucide icons & design tokens            |
+| **API Layer**        | [SvelteKit](https://kit.svelte.dev/) & [Yaxa Server](https://yaxa.vercel.app/)    | Type-safe `yaxaEndpoint` OpenAPI 3.1 RPC + Scalar / Swagger UI        |
+| **Payments & MoR**   | [Polar](https://polar.sh/)                                                        | Global tax compliance, hosted checkout, customer portal, and webhooks |
+| **Authentication**   | [Better Auth](https://www.better-auth.com/)                                       | Sessions, OAuth, Organizations / Multi-tenancy, and Admin plugins     |
+| **Database & ORM**   | [Neon Postgres](https://neon.tech/) & [Drizzle ORM](https://orm.drizzle.team/)    | Serverless Postgres with strict TypeScript schemas & relations        |
+| **Cache & Realtime** | [Upstash Redis](https://upstash.com/) & QStash                                    | Sliding-window rate limiting, async worker queue, and SSE streaming   |
+| **Storage & Mail**   | UploadThing, S3 / R2 / MinIO & Resend                                             | Direct-to-cloud storage and Svelte 5 component-rendered emails        |
 
 ---
 
@@ -68,7 +68,7 @@ supersvelte/
 │   ├── site.config.ts                  # Centralized site, navigation & SEO metadata
 │   │
 │   ├── lib/
-│   │   ├── api-client.ts               # Type-safe Hono RPC client (hc<AppType>)
+│   │   ├── api-client.ts               # Type-safe Yaxa RPC client (createApiClient<AppApi>)
 │   │   ├── auth-client.ts              # Better Auth browser client
 │   │   ├── docs/                       # Built-in documentation registry & guides
 │   │   │   └── index.ts
@@ -107,11 +107,13 @@ supersvelte/
 │   │       ├── utapi.ts                # UploadThing Server API client
 │   │       ├── utils.ts                # Server utility helpers & RFC cookie parser
 │   │       │
-│   │       ├── api/                    # OpenAPI Hono Engine
-│   │       │   └── index.ts            # OpenAPI routes, Zod schemas & RPC types
+│   │       ├── openapi.ts              # Shared OpenAPI 3.1 endpoint registry
 │   │       │
-│   │       ├── auth/                   # Better-Auth configuration & middleware
-│   │       │   ├── guards.ts           # requirePlan() Hono middleware
+│   │       ├── api/                    # API Unit & RPC Tests
+│   │       │   └── rpc.test.ts         # Native endpoint & OpenAPI verification tests
+│   │       │
+│   │       ├── auth/                   # Better-Auth configuration & guards
+│   │       │   ├── guards.ts           # requirePlan() Yaxa endpoint guard
 │   │       │   └── index.ts            # Better-Auth server instance & plugins
 │   │       │
 │   │       ├── db/                     # Neon Postgres & Drizzle ORM
@@ -161,16 +163,23 @@ supersvelte/
 │       ├── admin/                      # Protected Admin Dashboard (/admin)
 │       │
 │       ├── api/                        # Standalone Endpoints & Webhooks
+│       │   ├── checkout/+server.ts     # Polar checkout session endpoint
 │       │   ├── dev/last-email/+server.ts # Local dev email HTML/JSON preview
+│       │   ├── doc/+server.ts          # Raw OpenAPI 3.1 JSON specification
+│       │   ├── docs/+server.ts         # Interactive Scalar / Swagger UI docs
 │       │   ├── download/+server.ts     # GitHub source ZIP archive redirect
+│       │   ├── echo/+server.ts         # Diagnostic Zod echo endpoint
 │       │   ├── og/+server.ts           # Dynamic vector social card generator (1200x630)
 │       │   ├── portal/+server.ts       # Polar customer portal redirect
+│       │   ├── projects/               # Tenant-scoped project CRUD endpoints
 │       │   ├── queue/worker/+server.ts # QStash background worker receiver
+│       │   ├── rate-limited-test/+server.ts # Rate limit diagnostic endpoint
+│       │   ├── realtime/+server.ts     # Authenticated yaxaSSE heartbeat stream
 │       │   ├── s3/presign/+server.ts   # S3 / R2 / MinIO presigned PUT endpoint
 │       │   ├── test-queue/+server.ts   # Dev-only queue event dispatcher
 │       │   ├── uploadthing/+server.ts  # UploadThing file upload endpoint
-│       │   ├── webhooks/polar/         # Polar HMAC-verified webhook receiver
-│       │   └── [...paths]/+server.ts   # Catch-all Hono OpenAPI SvelteKit adapter
+│       │   ├── v1/verify-license/+server.ts # License key verification API
+│       │   └── webhooks/polar/         # Polar HMAC-verified webhook receiver
 │       │
 │       ├── docs/                       # In-App Documentation Engine (/docs)
 │       │
@@ -246,7 +255,7 @@ pnpm manage make:admin user@example.com      # Promote existing user to admin
 pnpm manage make:license user@example.com pro # Generate manual test license key
 pnpm manage stats                            # View live users, orgs & purchases
 
-# Generate a full CRUD entity slice (Drizzle Schema + OpenAPI Hono RPC Route)
+# Generate a full CRUD entity slice (Drizzle Schema + OpenAPI SvelteKit Route)
 pnpm make:resource invoice                   # Omit argument for interactive prompt
 
 # Build production container image (uses @sveltejs/adapter-node via DEPLOY_TARGET=node)

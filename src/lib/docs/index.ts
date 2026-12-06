@@ -25,7 +25,7 @@ export const docsRegistry: DocItem[] = [
 		slug: 'getting-started/introduction',
 		title: 'Introduction to SuperSvelte',
 		description:
-			'The production-grade full-stack boilerplate built for Svelte 5, Hono RPC, and Neon Postgres.',
+			'The production-grade full-stack boilerplate built for Svelte 5, Yaxa OpenAPI RPC, and Neon Postgres.',
 		category: 'Getting Started',
 		badge: 'Overview',
 		sections: [
@@ -43,7 +43,7 @@ export const docsRegistry: DocItem[] = [
 					filename: 'tech-stack.ts',
 					code: `export const stack = {
   frontend: 'Svelte 5 (Runes) + Tailwind CSS v4 + yaxa-svelte',
-  api: 'Hono Zod OpenAPI 3.1 (Zero-Codegen RPC)',
+  api: 'SvelteKit + yaxaEndpoint OpenAPI 3.1 (Zero-Codegen RPC)',
   auth: 'Better-Auth (Credentials + GitHub OAuth + Orgs)',
   database: 'Neon Serverless Postgres + Drizzle ORM',
   payments: 'Polar.sh (Merchant of Record & License Keys)',
@@ -57,7 +57,7 @@ export const docsRegistry: DocItem[] = [
 			{
 				heading: 'Edge-First Architecture',
 				id: 'edge-first',
-				body: 'By using the Neon serverless HTTP driver, Upstash REST endpoints, and Hono, the entire application can run on serverless platforms (Netlify, Vercel, Cloudflare) without running into database connection pool limits or slow cold-starts.'
+				body: 'By using the Neon serverless HTTP driver, Upstash REST endpoints, and native SvelteKit handlers, the entire application can run on serverless platforms (Netlify, Vercel, Cloudflare) without running into database connection pool limits or slow cold-starts.'
 			}
 		]
 	},
@@ -209,7 +209,7 @@ pnpm db:migrate  # Run migration bundle in production`
 				body: 'Checkouts are handled by Polar.sh, acting as the Merchant of Record for EU VAT calculation, invoicing, and global compliance.',
 				code: {
 					lang: 'typescript',
-					filename: 'src/lib/server/api/index.ts',
+					filename: 'src/routes/api/checkout/+server.ts',
 					code: `const checkout = await polar.checkouts.create({
   products: [productId],
   success_url: \`\${origin}/welcome?checkout_id={CHECKOUT_ID}\`,
@@ -227,16 +227,16 @@ pnpm db:migrate  # Run migration bundle in production`
 	},
 	{
 		slug: 'architecture/hono-rpc',
-		title: 'Type-Safe Hono RPC',
+		title: 'Type-Safe OpenAPI RPC',
 		description:
-			'End-to-end type safety between client and server without code generation using Hono & Zod.',
+			'End-to-end type safety between client and server without code generation using SvelteKit + Yaxa & Zod.',
 		category: 'Architecture',
 		badge: 'API',
 		sections: [
 			{
 				heading: '0-Codegen Type Safety',
 				id: 'zero-codegen',
-				body: 'The Hono RPC router exports its TypeScript `AppType` directly. Frontend components import `client` (paired with `createQuery` / `createMutation` from `yaxa-svelte`) and enjoy full autocompletion for routes, query parameters, request bodies, and responses.',
+				body: 'Each `+server.ts` route built with `yaxaEndpoint` exports its inferred types directly into `AppApi`. Frontend components import `client` (paired with `createQuery` / `createMutation` from `yaxa-svelte`) and enjoy full autocompletion for routes, query parameters, request bodies, and RFC 7807 errors.',
 				code: {
 					lang: 'typescript',
 					filename: 'src/routes/(app)/dashboard/+page.svelte',
@@ -244,10 +244,7 @@ pnpm db:migrate  # Run migration bundle in production`
 import { createQuery } from 'yaxa-svelte';
 
 // Fully typed RPC call with autocompletion and reactive caching:
-const projectsQuery = createQuery(async () => {
-  const res = await client.api.projects.$get();
-  return { data: await res.json() };
-});`
+const projectsQuery = createQuery(() => client['/api/projects'].get());`
 				}
 			}
 		]
@@ -268,7 +265,7 @@ const projectsQuery = createQuery(async () => {
 			{
 				heading: 'Scaffolding New Resources & Admin Users',
 				id: 'scaffold-resources',
-				body: 'Bootstrap an admin account or generate full CRUD slices (Drizzle schema + Hono RPC API routes) from the CLI:',
+				body: 'Bootstrap an admin account or generate full CRUD slices (Drizzle schema + OpenAPI SvelteKit routes) from the CLI:',
 				code: {
 					lang: 'bash',
 					filename: 'terminal',

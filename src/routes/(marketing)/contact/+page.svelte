@@ -49,8 +49,9 @@
 			<h1 class="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
 				Get in <span
 					class="bg-linear-to-r from-teal-400 via-cyan-400 to-cyan-300 bg-clip-text text-transparent"
-					>Touch</span
 				>
+					Touch
+				</span>
 			</h1>
 			<p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
 				Have questions about SuperSvelte architecture or need help integrating with your stack? We
@@ -144,7 +145,7 @@
 					<span>Technical Queries</span>
 				</div>
 				<p class="text-xs leading-relaxed text-muted-foreground">
-					Guidance on Svelte 5 runes, Drizzle migrations, Neon connection pooling, and Hono RPC
+					Guidance on Svelte 5 runes, Drizzle migrations, Neon connection pooling, and OpenAPI RPC
 					routes.
 				</p>
 			</div>
@@ -158,8 +159,10 @@
 				href={siteConfig.project?.repositoryUrl || 'https://github.com/FunctionalFrost/supersvelte'}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="font-semibold text-foreground underline hover:text-primary">GitHub Repository</a
-			>.
+				class="font-semibold text-foreground underline hover:text-primary"
+			>
+				GitHub Repository
+			</a>.
 		</div>
 	</div>
 </div>

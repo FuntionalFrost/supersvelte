@@ -5,7 +5,7 @@ export const siteConfig = defineSiteConfig({
 	name: 'SuperSvelte',
 	title: 'SuperSvelte — The Batteries-Included Full-Stack Svelte 5 Framework',
 	description:
-		'Enterprise-grade Svelte 5 boilerplate with OpenAPI Hono RPC, Better Auth, Neon Postgres, Drizzle ORM, Polar, and Upstash Redis. Built with Yaxa.',
+		'Enterprise-grade Svelte 5 boilerplate with SvelteKit + Yaxa OpenAPI RPC, Better Auth, Neon Postgres, Drizzle ORM, Polar, and Upstash Redis. Built with Yaxa.',
 	url: 'https://supersvelte.netlify.app',
 	email: 'devfrost@protonmail.com',
 	author: {
@@ -55,7 +55,7 @@ export const siteConfig = defineSiteConfig({
 		keywords: [
 			'svelte 5',
 			'sveltekit',
-			'hono rpc',
+			'openapi rpc',
 			'better auth',
 			'drizzle orm',
 			'neon postgres',

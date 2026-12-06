@@ -105,10 +105,9 @@
 			</div>
 
 			<div class="border-t border-border/60 pt-3 text-[11px] text-muted-foreground">
-				<span
-					>Verify via API: <code class="font-mono text-foreground">POST /api/v1/verify-license</code
-					></span
-				>
+				<span>
+					Verify via API: <code class="font-mono text-foreground">POST /api/v1/verify-license</code>
+				</span>
 			</div>
 		</div>
 
@@ -131,8 +130,10 @@
 
 				<p class="text-xs leading-relaxed text-muted-foreground">
 					Download the full SuperSvelte boilerplate source code package directly as a pre-built <code
-						class="font-mono text-foreground">.zip</code
-					> archive.
+						class="font-mono text-foreground"
+					>
+						.zip
+					</code> archive.
 				</p>
 
 				<a
@@ -145,7 +146,7 @@
 			</div>
 
 			<div class="border-t border-border/60 pt-3 text-[11px] text-muted-foreground">
-				<span>Includes all Svelte 5 Runes, Hono RPC, & Drizzle schemas</span>
+				<span>Includes all Svelte 5 Runes, OpenAPI RPC, & Drizzle schemas</span>
 			</div>
 		</div>
 	</div>

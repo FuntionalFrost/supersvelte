@@ -92,9 +92,9 @@
 		<!-- Test Trigger Form -->
 		<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
 			<div class="space-y-1">
-				<label for="email-recipient" class="text-xs font-semibold text-muted-foreground"
-					>Recipient Email</label
-				>
+				<label for="email-recipient" class="text-xs font-semibold text-muted-foreground">
+					Recipient Email
+				</label>
 				<input
 					id="email-recipient"
 					type="email"
@@ -104,8 +104,9 @@
 			</div>
 
 			<div class="space-y-1">
-				<label for="email-name" class="text-xs font-semibold text-muted-foreground">User Name</label
-				>
+				<label for="email-name" class="text-xs font-semibold text-muted-foreground">
+					User Name
+				</label>
 				<input
 					id="email-name"
 					type="text"
@@ -144,7 +145,7 @@
 			{/if}
 		</div>
 
-		<div class="min-h-[380px] overflow-hidden rounded-xl border border-border bg-white">
+		<div class="min-h-95 overflow-hidden rounded-xl border border-border bg-white">
 			<iframe
 				src="/api/dev/last-email"
 				title="Dev Email Render Preview"

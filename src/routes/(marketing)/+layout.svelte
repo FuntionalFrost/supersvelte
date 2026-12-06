@@ -146,7 +146,7 @@
 					</div>
 
 					<p class="max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">
-						Enterprise-grade Svelte 5 boilerplate with OpenAPI Hono RPC, Better Auth, Neon Postgres,
+						Enterprise-grade Svelte 5 boilerplate with OpenAPI 3.1 RPC, Better Auth, Neon Postgres,
 						Drizzle ORM, Polar, and Upstash Redis. Built with Yaxa.
 					</p>
 
@@ -177,19 +177,19 @@
 					</h3>
 					<ul class="mt-4 space-y-2.5 text-xs">
 						<li>
-							<a href={resolve('privacy')} class="transition hover:text-foreground"
-								>Privacy Policy</a
-							>
+							<a href={resolve('privacy')} class="transition hover:text-foreground">
+								Privacy Policy
+							</a>
 						</li>
 						<li>
-							<a href={resolve('terms')} class="transition hover:text-foreground"
-								>Terms of Service</a
-							>
+							<a href={resolve('terms')} class="transition hover:text-foreground">
+								Terms of Service
+							</a>
 						</li>
 						<li>
-							<a href={resolve('refunds')} class="transition hover:text-foreground"
-								>Cancellation & Refunds</a
-							>
+							<a href={resolve('refunds')} class="transition hover:text-foreground">
+								Cancellation & Refunds
+							</a>
 						</li>
 						<li>
 							<a
@@ -218,9 +218,9 @@
 							</a>
 						</li>
 						<li>
-							<a href={resolve('test')} class="transition hover:text-foreground"
-								>Developer Sandbox (/test)</a
-							>
+							<a href={resolve('test')} class="transition hover:text-foreground">
+								Developer Sandbox (/test)
+							</a>
 						</li>
 						<li>
 							<a

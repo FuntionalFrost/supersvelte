@@ -3,7 +3,7 @@
 	import { RefreshCw, Terminal, Zap } from '@lucide/svelte';
 	import { onMount } from 'svelte';
 
-	let { onLatencyUpdate } = $props<{ onLatencyUpdate?: (ms: number | null) => void }>();
+	let { onLatencyUpdate }: { onLatencyUpdate?: (ms: number | null) => void } = $props();
 
 	type RpcResponse = {
 		error?: string;
@@ -23,11 +23,13 @@
 		rpcLoading = true;
 		const start = performance.now();
 		try {
-			const res = await client.api['rate-limited-test'].$get();
+			const res = await client['/api/rate-limited-test'].get();
 			const end = performance.now();
 			rpcLatency = Math.round(end - start);
 			rpcStatus = res.status;
-			rpcResponse = (await res.json()) as RpcResponse;
+			rpcResponse = res.ok
+				? (res.data as RpcResponse)
+				: { error: res.error.detail || res.error.title };
 			onLatencyUpdate?.(rpcLatency);
 		} catch (err: unknown) {
 			rpcStatus = 500;
@@ -50,7 +52,7 @@
 			<span>RPC Execution Test</span>
 		</div>
 		<p class="text-xs leading-relaxed text-muted-foreground">
-			Calls <code class="font-mono text-primary">/api/rate-limited-test</code> via 0-codegen Hono RPC
+			Calls <code class="font-mono text-primary">/api/rate-limited-test</code> via 0-codegen Yaxa RPC
 			client. Tests Upstash Redis sliding-window rate limiting.
 		</p>
 

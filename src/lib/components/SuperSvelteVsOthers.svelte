@@ -7,7 +7,7 @@
 	const metrics = [
 		{
 			framework: 'SuperSvelte',
-			badge: 'Svelte 5 Runes + Hono RPC',
+			badge: 'Svelte 5 Runes + OpenAPI RPC',
 			bundleSize: '12 kB',
 			bundleWidth: '12%',
 			coldStart: '< 10 ms',
@@ -134,7 +134,7 @@
 				</div>
 			</div>
 			<p class="pt-1 text-[11px] text-muted-foreground">
-				Illustrative architectural comparison targets across Svelte 5 + Hono RPC vs. legacy
+				Illustrative architectural comparison targets across Svelte 5 + OpenAPI RPC vs. legacy
 				React/store setups.
 			</p>
 		</div>
@@ -143,7 +143,7 @@
 		<div class="grid gap-4 sm:grid-cols-3">
 			<div class="space-y-2 rounded-xl border border-primary/30 bg-primary/5 p-4">
 				<div class="text-xs font-bold text-primary">SuperSvelte</div>
-				<div class="text-lg font-black text-foreground">Hono RPC (hc)</div>
+				<div class="text-lg font-black text-foreground">Yaxa OpenAPI RPC</div>
 				<p class="text-xs text-muted-foreground">
 					Instant TypeScript inference from OpenAPI routes directly into Svelte 5 Runes. Zero build
 					watchers or CLI steps required.

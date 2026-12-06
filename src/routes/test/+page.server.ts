@@ -148,7 +148,7 @@ export const actions: Actions = {
 			html: `
 				<div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #ffffff; border-radius: 12px; border: 1px solid #e4e4e7;">
 					<h2 style="color: #18181b; margin-top: 0;">Welcome to SuperSvelte!</h2>
-					<p style="color: #52525b; line-height: 1.5;">Hi ${name}, your full-stack Svelte 5 + Hono RPC + Neon SaaS is up and running.</p>
+					<p style="color: #52525b; line-height: 1.5;">Hi ${name}, your full-stack Svelte 5 + OpenAPI RPC + Neon SaaS is up and running.</p>
 					<div style="margin: 24px 0;">
 						<a href="http://localhost:5173/dashboard" style="display: inline-block; background: #18181b; color: #ffffff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">Open Dashboard &rarr;</a>
 					</div>

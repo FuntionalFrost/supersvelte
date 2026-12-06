@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { CloudUpload, FileText, Upload } from '@lucide/svelte';
 
-	let { onFileCountUpdate } = $props<{ onFileCountUpdate?: (count: number) => void }>();
+	let { onFileCountUpdate }: { onFileCountUpdate?: (count: number) => void } = $props();
 
 	let isUploading = $state(false);
 	let uploadProgress = $state(0);

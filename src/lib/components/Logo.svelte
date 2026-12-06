@@ -45,8 +45,9 @@
 		<span class="tracking-tight text-foreground {sizeConfig[size].text}">
 			Super<span
 				class="bg-linear-to-r from-teal-400 via-cyan-400 to-cyan-300 bg-clip-text text-transparent"
-				>Svelte</span
 			>
+				Svelte
+			</span>
 		</span>
 	{/if}
 </div>
