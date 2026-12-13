@@ -11,7 +11,8 @@ import {
 	S3_SECRET_ACCESS_KEY,
 	R2_SECRET_ACCESS_KEY,
 	S3_PUBLIC_DOMAIN,
-	R2_PUBLIC_DOMAIN
+	R2_PUBLIC_DOMAIN,
+	S3_FORCE_PATH_STYLE
 } from '$app/env/private';
 
 import {
@@ -31,7 +32,7 @@ const endpoint = S3_ENDPOINT || R2_ENDPOINT || undefined;
 const accessKeyId = S3_ACCESS_KEY_ID || R2_ACCESS_KEY_ID || '';
 const secretAccessKey = S3_SECRET_ACCESS_KEY || R2_SECRET_ACCESS_KEY || '';
 const publicDomain = S3_PUBLIC_DOMAIN || R2_PUBLIC_DOMAIN || '';
-const forcePathStyle = process.env.S3_FORCE_PATH_STYLE === 'true';
+const forcePathStyle = S3_FORCE_PATH_STYLE === 'true';
 
 export function isS3Configured(): boolean {
 	return Boolean(bucket && accessKeyId && secretAccessKey);

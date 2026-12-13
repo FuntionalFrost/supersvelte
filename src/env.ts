@@ -1,6 +1,5 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
-// @migration-task Review usage of dynamic environment variables. They fall back to the empty string if not present, which may not be what you want.
 export const variables = defineEnvVars({
 	DATABASE_URL: { schema: (input) => input ?? '' },
 	POLAR_WEBHOOK_SECRET: { schema: (input) => input ?? '' },
@@ -30,6 +29,7 @@ export const variables = defineEnvVars({
 	R2_SECRET_ACCESS_KEY: { schema: (input) => input ?? '' },
 	S3_PUBLIC_DOMAIN: { schema: (input) => input ?? '' },
 	R2_PUBLIC_DOMAIN: { schema: (input) => input ?? '' },
+	S3_FORCE_PATH_STYLE: { schema: (input) => input ?? '' },
 	BETTER_AUTH_URL: { schema: (input) => input ?? '' },
 	BETTER_AUTH_SECRET: { schema: (input) => input ?? '' },
 	GITHUB_CLIENT_ID: { schema: (input) => input ?? '' },

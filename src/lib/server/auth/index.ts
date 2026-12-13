@@ -43,6 +43,12 @@ export const auth = betterAuth({
 		}
 	},
 
+	user: {
+		deleteUser: {
+			enabled: true
+		}
+	},
+
 	emailAndPassword: {
 		enabled: true,
 		sendResetPassword: async ({ user, url }) => {

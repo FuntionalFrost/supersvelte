@@ -10,6 +10,7 @@
 		LayoutDashboard,
 		LogOut,
 		ShieldAlert,
+		UserCog,
 		Users
 	} from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
@@ -35,6 +36,12 @@
 			href: resolve('settings/team'),
 			label: 'Team & Workspaces',
 			icon: Users
+		},
+
+		{
+			href: resolve('settings/profile'),
+			label: 'Profile & Account',
+			icon: UserCog
 		},
 
 		...(data.user?.role === 'admin'

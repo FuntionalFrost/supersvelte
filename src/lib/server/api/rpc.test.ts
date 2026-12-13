@@ -23,6 +23,7 @@ import { GET as getDocs } from '../../../routes/api/docs/+server';
 import { POST as postEcho } from '../../../routes/api/echo/+server';
 import { GET as getProjects } from '../../../routes/api/projects/+server';
 import { GET as getRateLimit } from '../../../routes/api/rate-limited-test/+server';
+import { POST as postS3Presign } from '../../../routes/api/s3/presign/+server';
 import { POST as postVerifyLicense } from '../../../routes/api/v1/verify-license/+server';
 
 function createMockEvent(path: string, init?: RequestInit): RequestEvent {
@@ -152,5 +153,17 @@ describe('SvelteKit + Yaxa OpenAPI RPC Backend', () => {
 		const body = await res.json();
 		expect(body).toHaveProperty('projects');
 		expect(body).toHaveProperty('source');
+	});
+
+	it('rejects unauthenticated requests to /api/s3/presign with 401', async () => {
+		const res = await postS3Presign(
+			createMockEvent('/api/s3/presign', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ filename: 'avatar.png' })
+			})
+		);
+
+		expect(res.status).toBe(401);
 	});
 });

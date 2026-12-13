@@ -93,29 +93,40 @@ export const POST: RequestHandler = async ({ request }) => {
 					});
 			}
 
-			// 2. Generate Unique License Key
+			// 2. Idempotency check: skip duplicate key generation & email on webhook retries
+			const [existingPurchase] = await db
+				.select({
+					transactionId: purchases.transactionId,
+					licenseKey: purchases.licenseKey
+				})
+				.from(purchases)
+				.where(eq(purchases.transactionId, order.id))
+				.limit(1);
+
+			if (existingPurchase) {
+				await db
+					.update(purchases)
+					.set({
+						status: 'active',
+						...(resolvedUserId ? { userId: resolvedUserId } : {})
+					})
+					.where(eq(purchases.transactionId, order.id));
+				break;
+			}
+
+			// 3. Generate Unique License Key & Insert New Purchase Record
 			const licenseKey = generateLicenseKey();
 
-			// 3. Upsert Purchase Record
-			await db
-				.insert(purchases)
-				.values({
-					transactionId: order.id,
-					customerId,
-					userId: resolvedUserId,
-					subscriptionId: order.subscriptionId ?? order.subscription_id ?? null,
-					priceId: order.productPriceId ?? order.product_price_id ?? order.priceId ?? null,
-					productId,
-					licenseKey,
-					status: 'active'
-				})
-				.onConflictDoUpdate({
-					target: purchases.transactionId,
-					set: {
-						status: 'active',
-						userId: resolvedUserId
-					}
-				});
+			await db.insert(purchases).values({
+				transactionId: order.id,
+				customerId,
+				userId: resolvedUserId,
+				subscriptionId: order.subscriptionId ?? order.subscription_id ?? null,
+				priceId: order.productPriceId ?? order.product_price_id ?? order.priceId ?? null,
+				productId,
+				licenseKey,
+				status: 'active'
+			});
 
 			console.log(
 				`[Polar] Order fulfilled: ${order.id} for ${customerEmail} (License: ${licenseKey})`

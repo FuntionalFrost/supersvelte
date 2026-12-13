@@ -14,6 +14,6 @@
 	showSocial={true}
 	showPasskey={true}
 	showMagicLinkToggle={false}
-	showForgotPassword={false}
+	showForgotPassword={true}
 	{callbackURL}
 />
