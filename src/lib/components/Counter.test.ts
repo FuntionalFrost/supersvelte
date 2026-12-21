@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';

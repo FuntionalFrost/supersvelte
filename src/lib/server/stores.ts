@@ -3,8 +3,10 @@ import { UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, NODE_ENV } from '$app
 import {
 	createUpstashBroadcaster,
 	createUpstashIdempotencyStore,
+	createUpstashRateLimitStore,
 	globalBroadcaster,
-	MemoryIdempotencyStore
+	MemoryIdempotencyStore,
+	MemoryRateLimitStore
 } from 'yaxa-svelte/server';
 
 const isTest = process.env.NODE_ENV === 'test' || NODE_ENV === 'test';
@@ -30,3 +32,15 @@ export const realtimeBroadcaster = isUpstashConfigured
 			prefix: 'supersvelte:sse:'
 		})
 	: globalBroadcaster;
+
+export const memoryRateLimitStore = new MemoryRateLimitStore();
+
+export const upstashRateLimitStore = isUpstashConfigured
+	? createUpstashRateLimitStore({
+			url: UPSTASH_REDIS_REST_URL,
+			token: UPSTASH_REDIS_REST_TOKEN,
+			prefix: 'app:ratelimit:'
+		})
+	: null;
+
+export const rateLimitStore = upstashRateLimitStore ?? memoryRateLimitStore;

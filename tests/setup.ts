@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
 
-// Global mock for matchMedia in JSDOM environment
+// Global mock for matchMedia in DOM environment
 if (typeof window !== 'undefined') {
 	Object.defineProperty(window, 'matchMedia', {
 		writable: true,
@@ -43,14 +43,14 @@ vi.mock('$app/server', () => ({
 }));
 
 vi.mock('$app/env', () => ({
-	browser: true,
+	browser: typeof window !== 'undefined',
 	dev: true,
 	building: false,
 	version: '3.0.0'
 }));
 
 vi.mock('$app/environment', () => ({
-	browser: true,
+	browser: typeof window !== 'undefined',
 	dev: true,
 	building: false,
 	version: '3.0.0'

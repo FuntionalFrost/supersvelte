@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => ({
 	...(mode === 'test' ? { resolve: { conditions: ['browser'] } } : {}),
 	test: {
 		include: ['src/**/*.{test,spec}.{js,ts}', 'tests/**/*.{test,spec}.{js,ts}'],
-		environment: 'jsdom',
+		environment: 'node',
 		globals: true,
 		setupFiles: ['tests/setup.ts']
 	}

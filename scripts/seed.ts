@@ -1,4 +1,8 @@
-import 'dotenv/config';
+try {
+	process.loadEnvFile();
+} catch {
+	// .env may not exist in CI or production environments
+}
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 import { seed } from 'drizzle-seed';

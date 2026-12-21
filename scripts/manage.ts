@@ -1,5 +1,9 @@
 // scripts/manage.ts
-import 'dotenv/config';
+try {
+	process.loadEnvFile();
+} catch {
+	// .env may not exist in CI or production environments
+}
 import * as p from '@clack/prompts';
 import { neon } from '@neondatabase/serverless';
 import { hashPassword } from 'better-auth/crypto';

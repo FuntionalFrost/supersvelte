@@ -1,6 +1,10 @@
-import dotenv from 'dotenv';
 import { defineConfig } from 'drizzle-kit';
-dotenv.config();
+
+try {
+	process.loadEnvFile();
+} catch {
+	// .env may not exist in CI or production environments
+}
 
 if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is not set');
 
