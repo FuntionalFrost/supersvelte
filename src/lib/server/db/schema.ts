@@ -1,5 +1,5 @@
 import { relations } from 'drizzle-orm';
-import { index, integer, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { index, integer, jsonb, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 import { z } from 'zod';
 
 // Re-export all Better-Auth tables
@@ -80,6 +80,32 @@ export const purchases = pgTable(
 	(table) => [
 		index('purchases_userId_idx').on(table.userId),
 		index('purchases_customerId_idx').on(table.customerId)
+	]
+);
+
+// 5. DURABLE POSTGRES BACKGROUND JOBS
+export const jobs = pgTable(
+	'jobs',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => crypto.randomUUID()),
+		type: text('type').notNull(),
+		payload: jsonb('payload').$type<Record<string, unknown>>().notNull(),
+		status: text('status', { enum: ['pending', 'running', 'completed', 'failed'] })
+			.notNull()
+			.default('pending'),
+		attempts: integer('attempts').notNull().default(0),
+		maxAttempts: integer('max_attempts').notNull().default(3),
+		lastError: text('last_error'),
+		runAt: timestamp('run_at').notNull().defaultNow(),
+		startedAt: timestamp('started_at'),
+		completedAt: timestamp('completed_at'),
+		createdAt: timestamp('created_at').notNull().defaultNow()
+	},
+	(table) => [
+		index('jobs_status_runAt_idx').on(table.status, table.runAt),
+		index('jobs_type_idx').on(table.type)
 	]
 );
 
@@ -190,6 +216,7 @@ export type Customer = typeof customers.$inferSelect;
 export type Purchase = typeof purchases.$inferSelect;
 export type Project = typeof projects.$inferSelect;
 export type FileRecord = typeof files.$inferSelect;
+export type JobRecord = typeof jobs.$inferSelect;
 
 export function generateLicenseKey(prefix = 'SS-LIVE'): string {
 	const array = new Uint8Array(6);

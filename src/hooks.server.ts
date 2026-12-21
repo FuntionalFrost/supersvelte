@@ -7,7 +7,14 @@ import { error, redirect } from '@sveltejs/kit';
 import { sequence, type Handle, type HandleServerError } from '@sveltejs/kit/hooks';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { createYaxaHook } from 'yaxa-svelte/seo';
+import { createSecurityHeadersHook } from 'yaxa-svelte/server';
 import { siteConfig } from './site.config';
+
+const securityHeadersHook = createSecurityHeadersHook({
+	frameOptions: 'DENY',
+	permissionsPolicy: 'camera=(), microphone=(), geolocation=()',
+	crossOriginOpenerPolicy: 'same-origin-allow-popups'
+});
 
 // 1. All-in-one Yaxa Hook for /robots.txt, /sitemap.xml, /sitemap.xsl, /site.webmanifest, /api/og, and /llms.txt
 const yaxaHook = createYaxaHook({
@@ -42,8 +49,9 @@ const PROTECTED_ROUTES = ['/dashboard', '/settings', '/projects'];
 const AUTH_ROUTES = ['/login', '/signup', '/forgot-password'];
 const EXCLUDED_RATE_LIMIT_PREFIXES = [
 	'/api/auth',
+	'/api/health',
 	'/api/webhooks',
-	'/api/queue',
+	'/api/cron',
 	'/api/uploadthing'
 ];
 
@@ -119,8 +127,8 @@ const appHandle: Handle = async ({ event, resolve }) => {
 	return resolve(event);
 };
 
-export { yaxaHook, appHandle };
-export const handle = sequence(yaxaHook, appHandle);
+export { securityHeadersHook, yaxaHook, appHandle };
+export const handle = sequence(securityHeadersHook, yaxaHook, appHandle);
 
 export const handleError: HandleServerError = ({ error, event }) => {
 	console.error('[Server Error]', event.url.pathname, error);

@@ -1,9 +1,10 @@
 // src/routes/api/projects/[id]/+server.ts
+import { projectPolicy } from '#lib/server/auth/policies.js';
 import { db } from '#lib/server/db/index.js';
 import { invalidateProjectsCache } from '#lib/server/db/queries.js';
 import { projects } from '#lib/server/db/schema.js';
-import { and, eq } from 'drizzle-orm';
-import { requireAuth, yaxaEndpoint } from 'yaxa-svelte/server';
+import { eq } from 'drizzle-orm';
+import { problemResponse, requireAuth, yaxaEndpoint } from 'yaxa-svelte/server';
 import { z } from 'zod';
 
 export const DELETE = yaxaEndpoint({
@@ -20,12 +21,35 @@ export const DELETE = yaxaEndpoint({
 		const session = locals.session;
 		const { id } = params;
 
-		// Ensure user only deletes their own project or active organization's project
-		const whereClause = session?.activeOrganizationId
-			? and(eq(projects.id, id), eq(projects.organizationId, session.activeOrganizationId))
-			: and(eq(projects.id, id), eq(projects.userId, user.id));
+		const [existing] = await db
+			.select({
+				id: projects.id,
+				userId: projects.userId,
+				organizationId: projects.organizationId
+			})
+			.from(projects)
+			.where(eq(projects.id, id))
+			.limit(1);
 
-		await db.delete(projects).where(whereClause);
+		if (!existing) {
+			throw problemResponse({
+				status: 404,
+				title: 'Not Found',
+				detail: 'Project not found.'
+			});
+		}
+
+		await projectPolicy.authorize(
+			'delete',
+			{
+				id: user.id,
+				role: user.role,
+				activeOrganizationId: session?.activeOrganizationId ?? null
+			},
+			existing
+		);
+
+		await db.delete(projects).where(eq(projects.id, id));
 		await invalidateProjectsCache(user.id, session?.activeOrganizationId);
 		return { success: true, deletedId: id };
 	}

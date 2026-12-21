@@ -5,7 +5,7 @@ import {
 	DATABASE_URL,
 	POLAR_WEBHOOK_SECRET,
 	POLAR_ACCESS_TOKEN,
-	QSTASH_TOKEN,
+	CRON_SECRET,
 	RESEND_API_KEY
 } from '$app/env/private';
 
@@ -46,7 +46,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 			database: !!DATABASE_URL,
 			polarSecret: !!POLAR_WEBHOOK_SECRET,
 			polarToken: !!POLAR_ACCESS_TOKEN,
-			qstashToken: !!QSTASH_TOKEN,
+			cronSecret: !!CRON_SECRET,
 			resendKey: !!RESEND_API_KEY
 		}
 	};

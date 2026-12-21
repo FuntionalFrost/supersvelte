@@ -2,6 +2,7 @@
 import { db } from '#lib/server/db/index.js';
 import { getProjects, invalidateProjectsCache } from '#lib/server/db/queries.js';
 import { projects } from '#lib/server/db/schema.js';
+import { idempotencyStore } from '#lib/server/stores.js';
 import { requireAuth, yaxaEndpoint } from 'yaxa-svelte/server';
 import { z } from 'zod';
 
@@ -26,6 +27,7 @@ export const POST = yaxaEndpoint({
 	summary: 'Create project',
 	tags: ['Projects'],
 	guards: [requireAuth()],
+	idempotency: { store: idempotencyStore },
 	schema: {
 		body: CreateProjectInputSchema
 	},

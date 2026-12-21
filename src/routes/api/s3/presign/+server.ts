@@ -1,5 +1,6 @@
 // src/routes/api/s3/presign/+server.ts
 import { getPresignedUploadUrl, isS3Configured } from '#lib/server/s3.js';
+import { idempotencyStore } from '#lib/server/stores.js';
 import { problemResponse, requireAuth, yaxaEndpoint } from 'yaxa-svelte/server';
 import { z } from 'zod';
 
@@ -13,6 +14,7 @@ export const POST = yaxaEndpoint({
 	summary: 'Generate presigned S3 / R2 / MinIO PUT upload URL',
 	tags: ['Storage'],
 	guards: [requireAuth()],
+	idempotency: { store: idempotencyStore },
 	schema: {
 		body: PresignInputSchema
 	},

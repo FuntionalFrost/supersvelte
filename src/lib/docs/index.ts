@@ -48,7 +48,7 @@ export const docsRegistry: DocItem[] = [
   database: 'Neon Serverless Postgres + Drizzle ORM',
   payments: 'Polar.sh (Merchant of Record & License Keys)',
   cache: 'Upstash Redis & Sliding Window Rate Limiting',
-  queue: 'Upstash QStash (HMAC-Verified Background Workers)',
+  queue: 'Drizzle Postgres Job Queue + waitUntil + Cron',
   storage: 'UploadThing (Direct-to-S3 Cloud Storage)',
   email: 'Resend Transactional Email Delivery'
 };`

@@ -26,7 +26,7 @@
 - **💳 Turnkey Polar.sh SaaS Billing Engine:** Production-ready Merchant of Record (MoR) integration, checkout sessions, customer portal, and signature-verified webhooks to monetize your SaaS.
 - **🔒 Declarative Feature Gating & RBAC:** Protect frontend UI with `<Gate requiredPlan="pro">`, secure backend endpoints with `requirePlan('pro')` Yaxa endpoint guards, and enforce role-based access control (Admin, Owner, Member).
 - **🏢 Multi-Tenant Workspaces:** Organization switching, invitation management via `/accept-invitation/[id]`, and Better Auth session synchronization.
-- **🐘 Serverless Database & Caching:** Neon Postgres paired with Drizzle ORM for type-safe database queries and Upstash Redis for sliding-window rate limiting, QStash background job queues, and SSE streaming.
+- **🐘 Serverless Database & Caching:** Neon Postgres paired with Drizzle ORM for type-safe database queries, a durable Postgres job queue (`waitUntil` + `createCronHandler`), and Upstash Redis for sliding-window rate limiting and SSE streaming.
 - **📦 Unified Management CLI:** Django/Laravel-style management interface (`pnpm manage`) for promoting admins, issuing test licenses, and viewing database analytics.
 - **🧪 Colocated Test Bench & Testing:** Modular diagnostic sandbox at `/test` covering live RPC, cache, and SSE, plus automated Vitest unit and integration testing.
 
@@ -42,7 +42,7 @@
 | **Payments & MoR**   | [Polar](https://polar.sh/)                                                        | Global tax compliance, hosted checkout, customer portal, and webhooks |
 | **Authentication**   | [Better Auth](https://www.better-auth.com/)                                       | Sessions, OAuth, Organizations / Multi-tenancy, and Admin plugins     |
 | **Database & ORM**   | [Neon Postgres](https://neon.tech/) & [Drizzle ORM](https://orm.drizzle.team/)    | Serverless Postgres with strict TypeScript schemas & relations        |
-| **Cache & Realtime** | [Upstash Redis](https://upstash.com/) & QStash                                    | Sliding-window rate limiting, async worker queue, and SSE streaming   |
+| **Cache & Realtime** | [Upstash Redis](https://upstash.com/) & Drizzle Jobs                              | Sliding-window rate limiting, Postgres job queue, and SSE streaming   |
 | **Storage & Mail**   | UploadThing, S3 / R2 / MinIO & Resend                                             | Direct-to-cloud storage and Svelte 5 component-rendered emails        |
 
 ---
@@ -122,8 +122,8 @@ supersvelte/
 │   │       │   ├── queries.ts          # Cached queries & Redis invalidation
 │   │       │   └── schema.ts           # Application tables & relations
 │   │       │
-│   │       └── queue/                  # Upstash QStash async queue
-│   │           └── index.ts            # Event dispatcher & payload types
+│   │       └── queue/                  # Drizzle Postgres durable job queue
+│   │           └── index.ts            # Typed Zod job dispatcher, retries & cron sweep
 │   │
 │   └── routes/
 │       ├── +error.svelte               # Custom branded error boundary (404/403/500)
@@ -171,12 +171,12 @@ supersvelte/
 │       │   ├── echo/+server.ts         # Diagnostic Zod echo endpoint
 │       │   ├── og/+server.ts           # Dynamic vector social card generator (1200x630)
 │       │   ├── portal/+server.ts       # Polar customer portal redirect
+│       │   ├── cron/jobs/+server.ts    # Cron-triggered Drizzle job queue worker
 │       │   ├── projects/               # Tenant-scoped project CRUD endpoints
-│       │   ├── queue/worker/+server.ts # QStash background worker receiver
 │       │   ├── rate-limited-test/+server.ts # Rate limit diagnostic endpoint
 │       │   ├── realtime/+server.ts     # Authenticated yaxaSSE heartbeat stream
 │       │   ├── s3/presign/+server.ts   # S3 / R2 / MinIO presigned PUT endpoint
-│       │   ├── test-queue/+server.ts   # Dev-only queue event dispatcher
+│       │   ├── test-queue/+server.ts   # Dev-only job queue dispatcher
 │       │   ├── uploadthing/+server.ts  # UploadThing file upload endpoint
 │       │   ├── v1/verify-license/+server.ts # License key verification API
 │       │   └── webhooks/polar/         # Polar HMAC-verified webhook receiver

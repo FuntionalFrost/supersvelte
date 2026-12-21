@@ -122,7 +122,7 @@ export const matrices: Record<Mode, MatrixConfig> = {
 			},
 			{
 				feature: 'Background Queues & Realtime',
-				superSvelte: 'Upstash SSE Event Queue + QStash',
+				superSvelte: 'Drizzle Postgres Job Queue + waitUntil + Cron + Upstash SSE',
 				adonis: 'Adonis Queue (BullMQ / Redis)',
 				redwood: 'Third-party integration required',
 				wasp: 'PgBoss / Postgres Workers'

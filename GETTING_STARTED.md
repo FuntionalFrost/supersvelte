@@ -50,7 +50,7 @@ Configure the following variables in `.env`:
 | `PUBLIC_POLAR_PRO_PRODUCT_ID`      | Pro tier product ID (`prod_...`)                                       | Polar Products Catalog                         |
 | `UPSTASH_REDIS_REST_URL`           | Upstash Redis REST endpoint for rate limiting & cache                  | [Upstash Console](https://upstash.com)         |
 | `UPSTASH_REDIS_REST_TOKEN`         | Upstash Redis REST authentication token                                | Upstash Console                                |
-| `QSTASH_TOKEN`                     | _(Optional)_ Upstash QStash token for async background jobs            | Upstash Console                                |
+| `CRON_SECRET`                      | _(Optional)_ Bearer secret for `/api/cron/jobs` job queue sweeps       | Random secret string                           |
 | `RESEND_API_KEY`                   | Resend API key for transactional email delivery                        | [Resend Console](https://resend.com)           |
 | `EMAIL_FROM`                       | Verified sender address (e.g. `App <support@yourdomain.com>`)          | Resend Domains                                 |
 | `UPLOADTHING_TOKEN`                | Direct S3 file storage token                                           | [UploadThing Console](https://uploadthing.com) |

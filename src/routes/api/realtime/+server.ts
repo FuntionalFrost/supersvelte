@@ -1,4 +1,5 @@
 // src/routes/api/realtime/+server.ts
+import { realtimeBroadcaster } from '#lib/server/stores.js';
 import { requireAuth, yaxaSSE } from 'yaxa-svelte/server';
 
 const activeTimers = new Map<string, ReturnType<typeof setInterval>>();
@@ -6,6 +7,8 @@ const activeTimers = new Map<string, ReturnType<typeof setInterval>>();
 export const GET = yaxaSSE({
 	summary: 'Authenticated real-time SSE heartbeat stream',
 	guards: [requireAuth()],
+	broadcaster: realtimeBroadcaster,
+	channel: (event) => `user:${event.locals.user?.id ?? 'anon'}`,
 	keepAliveIntervalMs: 15_000,
 	onConnect: ({ connectionId, send, user }) => {
 		let count = 1;

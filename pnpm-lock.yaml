@@ -175,9 +175,6 @@ importers:
       '@aws-sdk/s3-request-presigner':
         specifier: ^3.1179.0
         version: 3.1179.0
-      '@hono/zod-validator':
-        specifier: ^0.9.1
-        version: 0.9.1(hono@4.13.12)(zod@4.6.5)
       '@neondatabase/serverless':
         specifier: ^1.2.0
         version: 1.2.0
@@ -187,9 +184,6 @@ importers:
       '@uploadthing/svelte':
         specifier: ^7.3.3
         version: 7.3.3(svelte@5.59.2(@typescript-eslint/types@8.66.0))(uploadthing@7.7.4(tailwindcss@4.3.3))
-      '@upstash/qstash':
-        specifier: ^2.13.0
-        version: 2.13.0
       '@upstash/ratelimit':
         specifier: ^2.2.3
         version: 2.2.3(@upstash/redis@1.41.1)
@@ -209,8 +203,8 @@ importers:
         specifier: ^7.7.4
         version: 7.7.4(tailwindcss@4.3.3)
       yaxa-svelte:
-        specifier: ^2.17.0
-        version: 2.17.0(678c4242090b8371dda9f3e37fe3fa0a)
+        specifier: ^2.18.0
+        version: 2.18.0(678c4242090b8371dda9f3e37fe3fa0a)
       zod:
         specifier: ^4.6.5
         version: 4.6.5
@@ -1047,12 +1041,6 @@ packages:
   '@fontsource-variable/inter@5.3.0':
     resolution: {integrity: sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA==}
 
-  '@hono/zod-validator@0.9.1':
-    resolution: {integrity: sha512-iiv6w0qrIc0arfvCtUqBWsvl4fXjzaTcQcCJTTtCnkawF9HHGE+KjEl0ox3gQJ6rKZEgE3mLExlQCF72M+mNuw==}
-    peerDependencies:
-      hono: '>=4.11.2'
-      zod: ^3.25.0 || ^4.0.0
-
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
     engines: {node: '>=18.18.0'}
@@ -1801,9 +1789,6 @@ packages:
     resolution: {integrity: sha512-7qJHGxpQgQr9/vmeS1PktEwvNAF7TI4iJDi8Pu2CFZ9YUGHZH4fOP5TfYlZ4aVxfopnELiE4BS4FBjyK7V1/xQ==}
     engines: {node: '>=16.0.0'}
 
-  '@upstash/qstash@2.13.0':
-    resolution: {integrity: sha512-0ZWXXRZLAW68F6pmsJ7fl+D6O6DJJG67SYkOWUJYU+/3dJbigJEPFqCxLXfScwNAlmizHx6vF9nbFLPHwVlgBg==}
-
   '@upstash/ratelimit@2.2.3':
     resolution: {integrity: sha512-cf4c8LBtJenbizSWYvWN+9vh7z+ywnZaaRH+J+p3w7i06ZUAXAeKzGQc19hgrSlQM8REtvS/CHMnsT+8lXV4VQ==}
     peerDependencies:
@@ -2460,10 +2445,6 @@ packages:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
     engines: {node: '>=20'}
 
-  hono@4.13.12:
-    resolution: {integrity: sha512-6E2QDAc9Ick9Sq77ZrGS/dk2WUYni91aufTw6LJKpV7w8kW5/GxVUc650FOADOmlwg3K+f7Pun6XlV+pYmW6gw==}
-    engines: {node: '>=16.9.0'}
-
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
 
@@ -2550,9 +2531,6 @@ packages:
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
-
-  jose@5.10.0:
-    resolution: {integrity: sha512-s+3Al/p9g32Iq+oqXxkW//7jk2Vig6FF1CFqzVXoTUXt2qz89YWbL+OwS17NFYEvxC35n0FKeGO2LGYSxeM2Gg==}
 
   jose@6.2.8:
     resolution: {integrity: sha512-Bsdjwm3Qsd/P0jR+BHDe3LytDfY7WBq2HmCCLIwuVRHMuEC9ae7/R474GIUdF1NgCyZjzVo/A9DOiOBtXq8ZoQ==}
@@ -2860,10 +2838,6 @@ packages:
 
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
-
-  neverthrow@7.2.0:
-    resolution: {integrity: sha512-iGBUfFB7yPczHHtA8dksKTJ9E8TESNTAx1UQWW6TzMF280vo9jdPYpLUXrMN1BCkPdHFdNG3fxOt2CUad8KhAw==}
-    engines: {node: '>=18'}
 
   node-gyp-build-optional-packages@5.2.2:
     resolution: {integrity: sha512-s+w+rBWnpTMwSFbaE0UXsRlg7hU4FjekKU4eyAih5T8nJuNZT1nNsskXpxmeqSK9UzkBl6UgRlnKc8hz8IEqOw==}
@@ -3526,9 +3500,10 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
-  yaxa-svelte@2.17.0:
-    resolution: {integrity: sha512-5x5npW6J3IsOlJ+5rURzVVcncmwS9Qwd8c5SxfKTJlSNk7ZaB/AMZ+ympgQ3ker0aj7VWJ2txI8XKSawCN3UDQ==}
+  yaxa-svelte@2.18.0:
+    resolution: {integrity: sha512-ylqxcBGRfbyJJuhRcJLhH64ti+8UiPoCXkP5r9pqupmo265H9UHdAVzuAsATEhVgcxIaEr8hc9bxF+42t0PB9Q==}
     engines: {node: '>=24'}
+    hasBin: true
     peerDependencies:
       '@aws-sdk/client-s3': '>=3.0.0'
       '@aws-sdk/s3-request-presigner': '>=3.0.0'
@@ -4153,11 +4128,6 @@ snapshots:
   '@floating-ui/utils@0.2.12': {}
 
   '@fontsource-variable/inter@5.3.0': {}
-
-  '@hono/zod-validator@0.9.1(hono@4.13.12)(zod@4.6.5)':
-    dependencies:
-      hono: 4.13.12
-      zod: 4.6.5
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -4784,12 +4754,6 @@ snapshots:
     dependencies:
       '@upstash/redis': 1.41.1
 
-  '@upstash/qstash@2.13.0':
-    dependencies:
-      jose: 5.10.0
-      neverthrow: 7.2.0
-      uncrypto: 0.1.3
-
   '@upstash/ratelimit@2.2.3(@upstash/redis@1.41.1)':
     dependencies:
       '@upstash/core-analytics': 0.0.10
@@ -5413,8 +5377,6 @@ snapshots:
     dependencies:
       hookified: 1.15.1
 
-  hono@4.13.12: {}
-
   hookified@1.15.1: {}
 
   hookified@2.2.0: {}
@@ -5498,8 +5460,6 @@ snapshots:
     optional: true
 
   jiti@2.7.0: {}
-
-  jose@5.10.0: {}
 
   jose@6.2.8: {}
 
@@ -5771,8 +5731,6 @@ snapshots:
     optional: true
 
   natural-compare@1.4.0: {}
-
-  neverthrow@7.2.0: {}
 
   node-gyp-build-optional-packages@5.2.2:
     dependencies:
@@ -6348,7 +6306,7 @@ snapshots:
   yaml@2.9.0:
     optional: true
 
-  yaxa-svelte@2.17.0(678c4242090b8371dda9f3e37fe3fa0a):
+  yaxa-svelte@2.18.0(678c4242090b8371dda9f3e37fe3fa0a):
     dependencies:
       '@sveltejs/kit': 3.4.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.59.2(@typescript-eslint/types@8.66.0))(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0))
       bits-ui: 2.23.0(@internationalized/date@3.12.4)(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.59.2(@typescript-eslint/types@8.66.0))(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.11)(yaml@2.9.0)))(svelte@5.59.2(@typescript-eslint/types@8.66.0))

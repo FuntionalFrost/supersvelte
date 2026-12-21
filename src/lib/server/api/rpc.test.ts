@@ -1,6 +1,34 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import { describe, expect, it, vi } from 'vitest';
 
+vi.mock('#lib/server/db/index.js', () => ({
+	db: {
+		execute: vi.fn().mockResolvedValue([{ '?column?': 1 }])
+	}
+}));
+
+vi.mock('#lib/server/ratelimit.js', () => ({
+	redis: {
+		ping: vi.fn().mockResolvedValue('PONG')
+	},
+	checkRateLimit: vi.fn().mockResolvedValue({
+		success: true,
+		limit: 1000,
+		remaining: 1000,
+		reset: 0,
+		mode: 'Test Bypass'
+	})
+}));
+
+vi.mock('#lib/server/s3.js', () => ({
+	isS3Configured: () => true,
+	getPresignedUploadUrl: vi.fn().mockResolvedValue({
+		uploadUrl: 'https://s3.example.com/presigned',
+		fileUrl: 'https://cdn.example.com/uploads/test.png',
+		key: 'uploads/test.png'
+	})
+}));
+
 vi.mock('#lib/server/db/queries.js', () => ({
 	getProjects: vi.fn().mockResolvedValue({ data: [], source: 'Empty (Unauthenticated)' }),
 	getPurchaseByLicenseKey: vi.fn().mockImplementation(async (key: string) => {
@@ -18,9 +46,11 @@ vi.mock('#lib/server/db/queries.js', () => ({
 	invalidateProjectsCache: vi.fn().mockResolvedValue(undefined)
 }));
 
+import { getPresignedUploadUrl } from '#lib/server/s3.js';
 import { GET as getDoc } from '../../../routes/api/doc/+server';
 import { GET as getDocs } from '../../../routes/api/docs/+server';
 import { POST as postEcho } from '../../../routes/api/echo/+server';
+import { GET as getHealth } from '../../../routes/api/health/+server';
 import { GET as getProjects } from '../../../routes/api/projects/+server';
 import { GET as getRateLimit } from '../../../routes/api/rate-limited-test/+server';
 import { POST as postS3Presign } from '../../../routes/api/s3/presign/+server';
@@ -165,5 +195,47 @@ describe('SvelteKit + Yaxa OpenAPI RPC Backend', () => {
 		);
 
 		expect(res.status).toBe(401);
+	});
+
+	it('returns 200 readiness status at /api/health with db and redis checks', async () => {
+		const res = await getHealth(createMockEvent('/api/health'));
+		expect(res.status).toBe(200);
+
+		const body = await res.json();
+		expect(body.status).toBe('ok');
+		expect(body.checks.db.ok).toBe(true);
+		expect(body.checks.redis.ok).toBe(true);
+	});
+
+	it('replays cached response for duplicate Idempotency-Key on POST /api/s3/presign', async () => {
+		vi.mocked(getPresignedUploadUrl).mockClear();
+		const key = `idem-test-${crypto.randomUUID()}`;
+		const makeAuthEvent = () => {
+			const event = createMockEvent('/api/s3/presign', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					'Idempotency-Key': key
+				},
+				body: JSON.stringify({ filename: 'avatar.png', contentType: 'image/png' })
+			});
+			event.locals.user = {
+				id: 'user-idem-1',
+				email: 'user@example.com',
+				name: 'Test User'
+			} as App.Locals['user'];
+			return event;
+		};
+
+		const firstRes = await postS3Presign(makeAuthEvent());
+		expect(firstRes.status).toBe(200);
+		const firstBody = await firstRes.json();
+
+		const secondRes = await postS3Presign(makeAuthEvent());
+		expect(secondRes.status).toBe(200);
+		const secondBody = await secondRes.json();
+
+		expect(secondBody).toEqual(firstBody);
+		expect(getPresignedUploadUrl).toHaveBeenCalledTimes(1);
 	});
 });

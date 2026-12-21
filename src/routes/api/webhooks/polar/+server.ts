@@ -3,6 +3,7 @@ import { POLAR_WEBHOOK_SECRET, ORIGIN } from '$app/env/private';
 import { db } from '#lib/server/db/index.js';
 import { customers, generateLicenseKey, purchases, user } from '#lib/server/db/schema.js';
 import { sendLicenseConfirmationEmail } from '#lib/server/email.js';
+import { enqueueJob } from '#lib/server/queue/index.js';
 import { webhooks } from '@polar-sh/sdk/2026-10';
 import type { RequestHandler } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
@@ -132,14 +133,35 @@ export const POST: RequestHandler = async ({ request }) => {
 				`[Polar] Order fulfilled: ${order.id} for ${customerEmail} (License: ${licenseKey})`
 			);
 
-			// 4. Send Transactional Fulfillment Email with License Key
+			// 4. Send Transactional Fulfillment Email directly; enqueue durable retry on failure
 			if (customerEmail) {
-				await sendLicenseConfirmationEmail({
-					to: customerEmail,
-					licenseKey,
-					transactionId: order.id,
-					actionUrl: `${ORIGIN || 'https://supersvelte.netlify.app'}/dashboard/billing`
-				});
+				const actionUrl = `${ORIGIN || 'https://supersvelte.netlify.app'}/dashboard/billing`;
+				try {
+					const emailRes = await sendLicenseConfirmationEmail({
+						to: customerEmail,
+						licenseKey,
+						transactionId: order.id,
+						actionUrl
+					});
+					if (emailRes.error) {
+						throw emailRes.error;
+					}
+				} catch (err) {
+					console.warn('[Polar] Direct fulfillment email failed, queueing durable retry:', err);
+					try {
+						await enqueueJob({
+							type: 'email.license_confirmation',
+							payload: {
+								to: customerEmail,
+								licenseKey,
+								transactionId: order.id,
+								actionUrl
+							}
+						});
+					} catch (queueErr) {
+						console.error('[Polar] Failed to enqueue retry job:', queueErr);
+					}
+				}
 			}
 
 			break;

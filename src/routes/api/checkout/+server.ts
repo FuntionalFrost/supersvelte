@@ -1,6 +1,7 @@
 // src/routes/api/checkout/+server.ts
 import { ORIGIN } from '$app/env/private';
 import { polar } from '#lib/server/polar.js';
+import { idempotencyStore } from '#lib/server/stores.js';
 import { problemResponse, yaxaEndpoint } from 'yaxa-svelte/server';
 import { z } from 'zod';
 
@@ -11,6 +12,7 @@ const CheckoutInputSchema = z.object({
 export const POST = yaxaEndpoint({
 	summary: 'Create Polar checkout session',
 	tags: ['Billing'],
+	idempotency: { store: idempotencyStore },
 	schema: {
 		body: CheckoutInputSchema
 	},
